@@ -89,4 +89,4 @@ print(f"Chute totale: {chute_tot}")
 taille_util = taille_utilise(motifs_resolus.values(), tailles_par_motif.values())
 
 taux_util = taux_utilisation(taille_util, chute_tot)
-print(f"Taux d'utilisation: % {taux_util * 100:.2f}")
+print(f"Taux d'utilisation: {taux_util * 100:.2f}%")
