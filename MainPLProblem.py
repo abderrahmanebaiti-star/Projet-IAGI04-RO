@@ -7,8 +7,8 @@ refs = tables["TaillesDemandesRéférences"]
 motifs = tables["CompostionsMotifs"]
 
 def parse_composition(composition):
-	return [
-        		(ref, int(nb))
+	comp = {
+				ref: int(nb)
         for ref_non_parsee in composition.split(", ")
         	for ref, nb in [ref_non_parsee.split(" x")]
     ]
