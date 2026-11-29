@@ -1,16 +1,14 @@
-def chute_totale(nbre_supports_par_motif, chutes_par_motif):
-    chute_totale = 0
-    for motif, chute in zip(nbre_supports_par_motif, chutes_par_motif):
-        chute_totale += motif * chute
-    return chute_totale
+def chute_totale(supports_par_motif, chutes_par_motif):
+    return sum(motif * chute
+               for motif, chute in zip(supports_par_motif, chutes_par_motif)
+               )
 
 
-def taille_utilise(nbre_supports_par_motif, taille_par_motif):
-    taille_utilise = 0
-    for motif, taille in zip(nbre_supports_par_motif, taille_par_motif):
-        taille_utilise += motif * taille
-    return taille_utilise
+def taille_utilise(supports_par_motif, taille_par_motif):
+    return sum(motif * taille
+               for motif, taille in zip(supports_par_motif, taille_par_motif)
+               )
 
 
-def taux_utilisation(taille_utilise, chute_totale):
-    return taille_utilise / (taille_utilise + chute_totale)
+def taux_utilisation(taille, chute):
+    return taille / (taille + chute)
