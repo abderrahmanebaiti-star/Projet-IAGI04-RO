@@ -31,6 +31,18 @@ for ref, demande in zip(refs["Réf."], refs["Demande (pces)"]):
 
 probleme.writeLP("Modèle_Projet_IAGI04.lp")
 
+with open("Modèle_Projet_IAGI04.lp", encoding="utf-8") as f:
+	modele_brut = f.read()
+
+modele_style = (modele_brut.replace("\n + " , " + " )
+			   			   .replace("\n >= ", " >= ")
+			   			   .replace("\n = " , " = " )
+			   			   .replace("_M"    ,  "_"  )
+			   )
+
+with open("Modèle_Projet_IAGI04.lp", "w", encoding="utf-8") as f:
+	f.write(modele_style)
+
 stats = probleme.solve()
 
 z_optimal = int(value(probleme.objective))
