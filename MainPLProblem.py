@@ -103,3 +103,18 @@ taille_util = taille_utilise(motifs_resolus.values(), tailles_par_motif.values()
 
 taux_util = taux_utilisation(taille_util, chute_tot)
 print(f"Taux d'utilisation: {taux_util * 100:.2f}%")
+print()
+
+# 3.
+plus_utilise = sorted(
+                      motifs["Motif"],
+                      key=lambda motif: motifs_resolus[motif],
+                      reverse=True
+                      )[: len(motifs_resolus) // 3]
+print( "Le tiers des motifs les plus utilisés: \n"
+      f"{", ".join(plus_utilise)}")
+
+ref_demande_depassee = [ref for ref, depasse in refs_resolus.items() if depasse]
+
+print( "Références à demande dépassée: \n"
+      f"{", ".join(ref_demande_depassee)}\n")
