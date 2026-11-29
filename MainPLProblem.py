@@ -77,7 +77,7 @@ refs_resolus = {
 
 print(f"Nombre de cartes découpés: {z_optimal}")
 for motif, resultat in motifs_resolus.items():
-    print(f"{str(motif.replace("M", "m_"))} = {resultat}")
+    print(f"{motif.replace("M", "m_")} = {resultat}")
 for ref, resultat in refs_resolus.items():
     print(f"{ref} sera créé {resultat} fois plus que les demandes")
 
