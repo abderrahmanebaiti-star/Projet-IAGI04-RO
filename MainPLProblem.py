@@ -37,9 +37,8 @@ z_optimal = int(value(probleme.objective))
 motifs_resolus = {motif: int(var.varValue) for motif, var in m.items()}
 refs_resolus = {ref: int(- probleme.get_constraint_by_name(ref).slack) for ref in refs["Réf."]}
 
+print(f"Nombre de cartes découpés: {z_optimal}")
 for motif, resultat in motifs_resolus.items():
 	print(f"m_{str(motif).replace("M", "")} = {resultat}")
-
-print(f"Nombre de cartes découpés: {z_optimal}")
 for ref, resultat in refs_resolus.items():
 	print(f"{ref} sera créé {resultat} fois plus que les demandes")
