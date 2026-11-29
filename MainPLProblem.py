@@ -86,7 +86,7 @@ print()
 # Nombre de supports débités (== z optimal)
 print(f"Nombre total de supports débités: {z_optimal}\n")
 
-# Nombre de supports utilisés selon chaque motif (== {Mj : m_j}
+# Nombre de supports utilisés selon chaque motif (== {Mj : m_j})
 print(f"Nombre de supports utilisés pour chaque motif:")
 for motif, resultat in motifs_resolus.items():
     print(f"    {motif} : {resultat} supports")
