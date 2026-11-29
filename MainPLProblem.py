@@ -11,6 +11,7 @@ def parse_composition(composition):
 				ref: int(nb)
         for ref_non_parsee in composition.split(", ")
         	for ref, nb in [ref_non_parsee.split(" x")]
-    ]
+			}
+	return {ref: comp.setdefault(ref, 0) for ref in refs["Réf."]}
 
 motifs["Composition"] = motifs["Composition"].apply(parse_composition)
