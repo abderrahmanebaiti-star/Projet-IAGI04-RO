@@ -1,3 +1,7 @@
-import pulp as pl
+import pulp as pl, pandas as pd
 
-problem = pl.LpProblem("Motifs", pl.LpMinimize)
+tables = pd.read_excel("DécoupeModelesGPU.xslx", sheet_name=None)
+
+refs = tables["TaillesDemandesRéférences"]
+motifs = tables["CompostionsMotifs"]
+
