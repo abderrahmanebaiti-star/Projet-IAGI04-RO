@@ -19,7 +19,7 @@ motifs["Composition"] = motifs["Composition"].apply(parse_composition)
 
 probleme = LpProblem("Cartes", LpMinimize)
 
-m = probleme.add_variable_dicts("m", motifs["Motif"], lowBound=0)
+m = probleme.add_variable_dicts("m", motifs["Motif"], lowBound=0, cat=LpInteger)
 
 probleme += lpSum(m), "Nombre_Cartes"
 
