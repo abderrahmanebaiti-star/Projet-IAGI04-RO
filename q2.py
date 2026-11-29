@@ -1,7 +1,3 @@
-import pandas as pd
-from pulp import *
-
-
 def chute_totale(nbre_supports_par_motif, chutes_par_motif):
     chute_totale = 0
     for motif, chute in zip(nbre_supports_par_motif, chutes_par_motif):
