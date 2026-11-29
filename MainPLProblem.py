@@ -80,8 +80,8 @@ print(f"z optimal : {z_optimal}\n")
 for motif, resultat in motifs_resolus.items():
     print(f"{motif.replace("M", "m_")} = {resultat:>2}")
 print()
-for ref, resultat in refs_resolus.items():
-    print(f"{ref} sera créé {resultat:>3} fois plus que les demandes")
+for (ref, depasse), demande in zip(refs_resolus.items(), refs["Demande (pces)"]):
+    print(f"{ref} : {demande + depasse:>3} >= {demande:>3}")
 print()
 
 # 2.
