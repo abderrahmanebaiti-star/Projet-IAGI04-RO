@@ -54,10 +54,10 @@ with open("Modèle_Projet_IAGI04.lp", encoding="utf-8") as f:
     modele_brut = f.read()
 
 modele_style = (
-                modele_brut.replace("\n + ", " + ")
+                modele_brut.replace("\n + " , " + ")
                            .replace("\n >= ", " >= ")
-                           .replace("\n = ", " = ")
-                           .replace("_M", "_")
+                           .replace("\n = " , " = ")
+                           .replace("_M"    , "_")
                 )
 
 with open("Modèle_Projet_IAGI04.lp", "w", encoding="utf-8") as f:
