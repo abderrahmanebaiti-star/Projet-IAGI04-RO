@@ -46,6 +46,8 @@ for ref, demande in zip(refs["Réf."], refs["Demande (pces)"]):
         >= demande,
         ref
     )
+
+
 # 1.
 print("Modèle (Voir le fichier .lp créé)")
 probleme.writeLP("Modèle_Projet_IAGI04.lp")
@@ -71,13 +73,15 @@ motifs_resolus = {motif: int(var.varValue) for motif, var in m.items()}
 refs_resolus = {
                 ref: int(-probleme.get_constraint_by_name(ref).slack) for ref in refs["Réf."]
                 }
+
+
 print("Résolution : \n")
 print(f"z optimal : {z_optimal}\n")
 for motif, resultat in motifs_resolus.items():
     print(f"{motif.replace("M", "m_")} = {resultat}")
 print()
 for ref, resultat in refs_resolus.items():
-    print(f"{ref} sera créé {resultat:>2} fois plus que les demandes")
+    print(f"{ref} sera créé {resultat:>3} fois plus que les demandes")
 print()
 
 # 2.
@@ -87,7 +91,7 @@ print(f"Nombre total de supports débités: {z_optimal}\n")
 # Nombre de supports utilisés selon chaque motif (== {Mj : m_j})
 print(f"Nombre de supports utilisés pour chaque motif:")
 for motif, resultat in motifs_resolus.items():
-    print(f"    {motif} : {resultat} supports")
+    print(f"    {motif} : {resultat:>2} supports")
 print()
 
 # Calcul de chute totale
