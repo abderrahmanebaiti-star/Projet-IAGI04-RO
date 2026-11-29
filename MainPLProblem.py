@@ -67,8 +67,6 @@ stats = probleme.solve()
 z_optimal = int(value(probleme.objective))
 
 motifs_resolus = {motif: int(var.varValue) for motif, var in m.items()}
-print(motifs_resolus)
-print(chutes_par_motif)
 
 refs_resolus = {
                 ref: int(-probleme.get_constraint_by_name(ref).slack) for ref in refs["Réf."]
