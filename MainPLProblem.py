@@ -78,7 +78,7 @@ refs_resolus = {
 print("Résolution : \n")
 print(f"z optimal : {z_optimal}\n")
 for motif, resultat in motifs_resolus.items():
-    print(f"{motif.replace("M", "m_")} = {resultat}")
+    print(f"{motif.replace("M", "m_")} = {resultat:>2}")
 print()
 for ref, resultat in refs_resolus.items():
     print(f"{ref} sera créé {resultat:>3} fois plus que les demandes")
