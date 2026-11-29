@@ -25,9 +25,9 @@ chutes_par_motif = {
 
 # Dictionnaire des tailles par motif
 tailles_par_motif = {
-    str(motif): int(taille)
-    for motif, taille in zip(motifs["Motif"], motifs["Taille utilisée"])
-}
+                        motif: int(taille)
+                            for motif, taille in zip(motifs["Motif"], motifs["Taille utilisée"])
+                     }
 
 probleme = LpProblem("Cartes", LpMinimize)
 
