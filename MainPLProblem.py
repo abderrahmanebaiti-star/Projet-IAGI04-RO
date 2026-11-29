@@ -42,7 +42,7 @@ for ref, demande in zip(refs["Réf."], refs["Demande (pces)"]):
             for composition, motif in zip(motifs["Composition"], motifs["Motif"])
         )
         >= demande,
-        ref,
+        ref
     )
 
 
