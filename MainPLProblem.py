@@ -1,5 +1,5 @@
 from pulp import *
-import pandas as pd
+import pandas as pd, numpy as np
 
 tables = pd.read_excel("DécoupeModelesGPU.xlsx", sheet_name=None)
 
