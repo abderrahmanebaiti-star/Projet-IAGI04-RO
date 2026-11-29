@@ -7,12 +7,11 @@ refs = tables["TaillesDemandesRéférences"]
 motifs = tables["CompostionsMotifs"]
 
 def parse_composition(composition):
-	comp = {
+	return {
 				ref: int(nb)
         for ref_non_parsee in composition.split(", ")
         	for ref, nb in [ref_non_parsee.split(" x")]
 			}
-	return {ref: comp.setdefault(ref, 0) for ref in refs["Réf."]}
 
 motifs["Composition"] = motifs["Composition"].apply(parse_composition)
 
@@ -24,7 +23,7 @@ m = probleme.add_variable_dicts("m", motifs["Motif"], lowBound=0, cat=LpInteger)
 probleme += lpSum(m), "Nombre_Cartes"
 
 for ref, demande in zip(refs["Réf."], refs["Demande (pces)"]):
-	probleme += (sum(composition[ref] * m[motif]
+	probleme += (sum(composition.get(ref, 0) * m[motif]
 					 for composition, motif in zip(motifs["Composition"], motifs["Motif"])
 					 ) >= demande, ref)
 
