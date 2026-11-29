@@ -1,5 +1,6 @@
 from pulp import *
 import pandas as pd
+
 from q2 import chute_totale, taille_utilise, taux_utilisation
 
 tables = pd.read_excel("DécoupeModelesGPU.xlsx", sheet_name=None)
