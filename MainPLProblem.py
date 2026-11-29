@@ -4,29 +4,30 @@ from q2 import chute_totale, taille_utilise, taux_utilisation
 
 tables = pd.read_excel("DécoupeModelesGPU.xlsx", sheet_name=None)
 
-refs = tables["TaillesDemandesRéférences"]
+refs   = tables["TaillesDemandesRéférences"]
 motifs = tables["CompostionsMotifs"]
 
 
 def parse_composition(composition):
     return {
-        ref: int(nb)
-        for ref_non_parsee in composition.split(", ")
-        for ref, nb in [ref_non_parsee.split(" x")]
-    }
+                    ref: int(nb)
+            for ref_non_parsee in composition.split(", ")
+                for ref, nb in [ref_non_parsee.split(" x")]
+            }
 
 
 motifs["Composition"] = motifs["Composition"].apply(parse_composition)
 
 # Dictionnaire des chutes par motif
 chutes_par_motif = {
-    str(motif): int(chute) for motif, chute in zip(motifs["Motif"], motifs["Chute"])
-}
+                        motif: int(chute)
+                    for motif, chute in zip(motifs["Motif"], motifs["Chute"])
+                    }
 
 # Dictionnaire des tailles par motif
 tailles_par_motif = {
-                        motif: int(taille)
-                            for motif, taille in zip(motifs["Motif"], motifs["Taille utilisée"])
+                         motif: int(taille)
+                     for motif, taille in zip(motifs["Motif"], motifs["Taille utilisée"])
                      }
 
 probleme = LpProblem("Cartes", LpMinimize)
@@ -38,7 +39,7 @@ probleme += lpSum(m), "Nombre_Cartes"
 for ref, demande in zip(refs["Réf."], refs["Demande (pces)"]):
     probleme += (
         sum(
-            composition.get(ref, 0) * m[motif]
+                composition.get(ref, 0) * m[motif]
             for composition, motif in zip(motifs["Composition"], motifs["Motif"])
         )
         >= demande,
