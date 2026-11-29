@@ -56,7 +56,7 @@ modele_style = (
                            .replace("\n >= ", " >= ")
                            .replace("\n = ", " = ")
                            .replace("_M", "_")
-)
+                )
 
 with open("Modèle_Projet_IAGI04.lp", "w", encoding="utf-8") as f:
     f.write(modele_style)
