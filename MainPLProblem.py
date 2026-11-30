@@ -113,7 +113,7 @@ plus_utilise = sorted(
                       reverse=True
                       )[: len(motifs_resolus) // 3]
 print( "Le tiers des motifs les plus utilisés: \n"
-      f"{", ".join(plus_utilise)}")
+      f"{", ".join(plus_utilise)[: len(motifs_resolus) // 3]}")
 
 ref_demande_depassee = [ref for ref, depasse in refs_resolus.items() if depasse]
 
