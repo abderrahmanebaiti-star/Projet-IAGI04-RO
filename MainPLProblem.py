@@ -70,7 +70,7 @@ def modeliser_lp(prob, filename):
         f.write(modele_style)
 
 # 1.
-styliser_lp("Modèle_Projet_IAGI04.lp")
+modeliser_lp("Modèle_Projet_IAGI04.lp")
 print("Modèle (Voir le fichier .lp créé)")
 
 stats = probleme.solve(solveur)
