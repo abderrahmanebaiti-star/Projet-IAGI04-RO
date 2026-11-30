@@ -111,7 +111,7 @@ plus_utilise = sorted(
                       motifs["Motif"],
                       key=lambda motif: motifs_resolus[motif],
                       reverse=True
-                      )[: len(motifs_resolus) // 3]
+                      )
 print( "Le tiers des motifs les plus utilisés: \n"
       f"{", ".join(plus_utilise)[: len(motifs_resolus) // 3]}")
 
