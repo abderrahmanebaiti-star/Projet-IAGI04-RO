@@ -53,21 +53,25 @@ def creerPL():
 
 probleme, m = creerPL()
 
+
+def styliser_lp(filename):
+    probleme.writeLP(filename)
+
+    with open(filename, encoding="utf-8") as f:
+        modele_brut = f.read()
+
+    modele_style = (
+                    modele_brut.replace("\n + " , " + ")
+                               .replace("\n >= ", " >= ")
+                               .replace("\n = " , " = ")
+                               .replace("_M"    , "_")
+                    )
+    with open(filename, "w", encoding="utf-8") as f:
+        f.write(modele_style)
+
 # 1.
+styliser_lp("Modèle_Projet_IAGI04.lp")
 print("Modèle (Voir le fichier .lp créé)")
-probleme.writeLP("Modèle_Projet_IAGI04.lp")
-
-with open("Modèle_Projet_IAGI04.lp", encoding="utf-8") as f:
-    modele_brut = f.read()
-
-modele_style = (
-                modele_brut.replace("\n + " , " + ")
-                           .replace("\n >= ", " >= ")
-                           .replace("\n = " , " = ")
-                           .replace("_M"    , "_")
-                )
-with open("Modèle_Projet_IAGI04.lp", "w", encoding="utf-8") as f:
-    f.write(modele_style)
 
 stats = probleme.solve(solveur)
 
