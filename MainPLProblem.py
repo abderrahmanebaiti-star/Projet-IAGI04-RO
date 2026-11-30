@@ -32,6 +32,7 @@ tailles_par_motif = {
                      }
 
 probleme = LpProblem("Cartes", LpMinimize)
+solveur = COIN_CMD(msg=False)
 
 m = probleme.add_variable_dicts("m", motifs["Motif"], lowBound=0, cat=LpInteger)
 
@@ -64,7 +65,7 @@ modele_style = (
 with open("Modèle_Projet_IAGI04.lp", "w", encoding="utf-8") as f:
     f.write(modele_style)
 
-stats = probleme.solve()
+stats = probleme.solve(solveur)
 
 z_optimal = int(value(probleme.objective))
 
