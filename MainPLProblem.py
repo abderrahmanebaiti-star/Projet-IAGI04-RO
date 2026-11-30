@@ -31,23 +31,27 @@ tailles_par_motif = {
                      for motif, taille in zip(motifs["Motif"], motifs["Taille utilisée"])
                      }
 
-probleme = LpProblem("Cartes", LpMinimize)
 solveur = COIN_CMD(msg=False)
 
-m = probleme.add_variable_dicts("m", motifs["Motif"], lowBound=0, cat=LpInteger)
+def creerPL():
+    prob = LpProblem("Cartes", LpMinimize)
 
-probleme += lpSum(m), "Nombre_Cartes"
+    var = prob.add_variable_dicts("m", motifs["Motif"], lowBound=0, cat=LpInteger)
 
-for ref, demande in zip(refs["Réf."], refs["Demande (pces)"]):
-    probleme += (
-        sum(
-                composition.get(ref, 0) * m[motif]
-            for composition, motif in zip(motifs["Composition"], motifs["Motif"])
+    prob += lpSum(var), "Nombre_Cartes"
+
+    for ref, demande in zip(refs["Réf."], refs["Demande (pces)"]):
+        prob += (
+            sum(
+                    composition.get(ref, 0) * var[motif]
+                for composition, motif in zip(motifs["Composition"], motifs["Motif"])
+            )
+            >= demande,
+            ref
         )
-        >= demande,
-        ref
-    )
+    return prob, var
 
+probleme, m = creerPL()
 
 # 1.
 print("Modèle (Voir le fichier .lp créé)")
