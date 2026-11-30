@@ -54,7 +54,7 @@ def creerPL():
 probleme, m = creerPL()
 
 
-def styliser_lp(prob, filename):
+def modeliser_lp(prob, filename):
     prob.writeLP(filename)
 
     with open(filename, encoding="utf-8") as f:
