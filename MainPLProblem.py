@@ -22,13 +22,13 @@ motifs["Composition"] = motifs["Composition"].apply(parse_composition)
 # Dictionnaire des chutes par motif
 chutes_par_motif = {
                         motif: int(chute)
-                    for motif, chute in zip(motifs["Motif"], motifs["Chute"])
+                    for motif, chute in motifs[["Motif", "Chute"]].itertuples(index=False)
                     }
 
 # Dictionnaire des tailles par motif
 tailles_par_motif = {
                          motif: int(taille)
-                     for motif, taille in zip(motifs["Motif"], motifs["Taille utilisée"])
+                     for motif, taille in motifs[["Motif", "Taille utilisée"]].itertuples(index=False)
                      }
 
 solveur = COIN_CMD(msg=False)
@@ -40,11 +40,11 @@ def creerPL():
 
     prob += lpSum(var), "Nombre_Cartes"
 
-    for ref, demande in zip(refs["Réf."], refs["Demande (pces)"]):
+    for ref, demande in refs[["Réf.", "Demande (pces)"]].itertuples(index=False):
         prob += (
             sum(
                     composition.get(ref, 0) * var[motif]
-                for composition, motif in zip(motifs["Composition"], motifs["Motif"])
+                for composition, motif in motifs[["Composition", "Motif"]].itertuples(index=False)
             )
             >= demande,
             ref
