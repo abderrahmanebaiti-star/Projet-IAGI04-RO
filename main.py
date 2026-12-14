@@ -79,7 +79,7 @@ def main():
     )
 
     # Vérification de nouveau motif par le coût réduit
-    nouv_motif_ameliorant = verifier_nouveau_motif(cout_reduit)
+    nouv_motif_ameliorant = verifier_nouveau_motif(nouv_motif, cout_reduit)
 
     # Si le nouveau motif est améliorant
     if nouv_motif_ameliorant:
@@ -109,10 +109,6 @@ def main():
     z_s5, motifs_resolus_s5, refs_resolus_s5 = afficher_resultats_cas_R05_double(
         motifs, refs, z_optimal_entier, motifs_resolus_entier
     )
-
-    # --------------- [ Question 5 ] -----------------
-
-    # TODO
 
 
 if __name__ == "__main__":

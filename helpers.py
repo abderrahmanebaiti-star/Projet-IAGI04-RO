@@ -290,7 +290,13 @@ def chercher_nouveau_motif(refs, prix_duaux: dict, capacite=8000):
     return z_optimal, nouv_motif, taille_nouv_motif, cout_reduit
 
 
-def verifier_nouveau_motif(cout_reduit):
+def verifier_nouveau_motif(nouv_motif, cout_reduit):
+    # Afficher le nouveau motif
+    combination_motif = ", ".join(
+        f"{motif} x{round(coeff)}" for motif, coeff in nouv_motif.items() if coeff > 0
+    )
+    print(f"Nouveau motif: {combination_motif}")
+
     # 1e-6 = 1 * 10^(-6) = 0.000001
     if cout_reduit < -1e-6:
         print("Ce nouveau motif est améliorant !")
