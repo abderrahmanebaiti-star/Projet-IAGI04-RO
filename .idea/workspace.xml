@@ -4,7 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="f72f53b3-f2ba-47d6-ba15-a621e3d39487" name="Changes" comment="Remove redundant package install">
+    <list default="true" id="f72f53b3-f2ba-47d6-ba15-a621e3d39487" name="Changes" comment="Optimize solve mode functions">
       <change beforePath="$PROJECT_DIR$/helpers.py" beforeDir="false" afterPath="$PROJECT_DIR$/helpers.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/main.py" afterDir="false" />
     </list>
@@ -120,22 +120,6 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1795906817209</updated>
-    </task>
-    <task id="LOCAL-00017" summary="Delete unused imports">
-      <option name="closed" value="true" />
-      <created>1795988529431</created>
-      <option name="number" value="00017" />
-      <option name="presentableId" value="LOCAL-00017" />
-      <option name="project" value="LOCAL" />
-      <updated>1795988529431</updated>
-    </task>
-    <task id="LOCAL-00018" summary="Made more readable">
-      <option name="closed" value="true" />
-      <created>1795989011701</created>
-      <option name="number" value="00018" />
-      <option name="presentableId" value="LOCAL-00018" />
-      <option name="project" value="LOCAL" />
-      <updated>1795989011701</updated>
     </task>
     <task id="LOCAL-00019" summary="Made more readable">
       <option name="closed" value="true" />
@@ -513,7 +497,23 @@
       <option name="project" value="LOCAL" />
       <updated>1798231891683</updated>
     </task>
-    <option name="localTasksCounter" value="66" />
+    <task id="LOCAL-00066" summary="Delete unnecessary files">
+      <option name="closed" value="true" />
+      <created>1798231969099</created>
+      <option name="number" value="00066" />
+      <option name="presentableId" value="LOCAL-00066" />
+      <option name="project" value="LOCAL" />
+      <updated>1798231969099</updated>
+    </task>
+    <task id="LOCAL-00067" summary="Optimize solve mode functions">
+      <option name="closed" value="true" />
+      <created>1798232089862</created>
+      <option name="number" value="00067" />
+      <option name="presentableId" value="LOCAL-00067" />
+      <option name="project" value="LOCAL" />
+      <updated>1798232089862</updated>
+    </task>
+    <option name="localTasksCounter" value="68" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -531,7 +531,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Rename tests.py" />
     <MESSAGE value="Add reference to max size" />
     <MESSAGE value="Remove local reference of max size" />
     <MESSAGE value="Change list behavior (full list)" />
@@ -551,11 +550,12 @@
     <MESSAGE value="Remove unnecessary imports&#10;Remove redundant imports" />
     <MESSAGE value="Remove redundant imports" />
     <MESSAGE value="Remove unnecessary main() function" />
-    <MESSAGE value="Optimize solve mode functions" />
     <MESSAGE value="Optimize redundant solver call" />
     <MESSAGE value="Correct orthograph" />
     <MESSAGE value="Remove redundant package install" />
     <MESSAGE value="Remove unnecessary return to line" />
-    <option name="LAST_COMMIT_MESSAGE" value="Remove unnecessary return to line" />
+    <MESSAGE value="Delete unnecessary files" />
+    <MESSAGE value="Optimize solve mode functions" />
+    <option name="LAST_COMMIT_MESSAGE" value="Optimize solve mode functions" />
   </component>
 </project>
