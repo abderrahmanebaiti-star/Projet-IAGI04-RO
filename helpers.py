@@ -1,6 +1,7 @@
 from pulp import *
 import pandas as pd
 
+solveur= COIN_CMD(msg=False)
 
 def parse_composition(composition):
     return {
@@ -60,7 +61,7 @@ def modeliser_lp(prob, filename, nom_var):
         f.write(modele_style)
 
 
-def rapport_resultatsPL(motifs, refs, type_var_decis, filename, afficher_rapport):
+def rapport_resultatsPL(motifs, refs, mode, filename, afficher_rapport):
     # Titres des rapports selon le type de variables
     titres_rapport = {
         LpInteger: "[ Résolution de PL en nombres entiers ]",
@@ -69,13 +70,13 @@ def rapport_resultatsPL(motifs, refs, type_var_decis, filename, afficher_rapport
     }
 
     # Création du programme linéaire
-    probleme, m = creerPL(motifs, refs, type_var_decis)
+    probleme, m = creerPL(motifs, refs, mode)
 
     # Modélisation du programme linéaire
     modeliser_lp(probleme, filename, "M")
 
     # Résolution de problème
-    probleme.solve(COIN_CMD(msg=False))
+    probleme.solve(solveur)
 
     # Solution optimale
     z_optimal = value(probleme.objective)
@@ -98,7 +99,7 @@ def rapport_resultatsPL(motifs, refs, type_var_decis, filename, afficher_rapport
 
     if afficher_rapport:
         # Affichage de titre
-        print(f"\n{f'{titres_rapport[type_var_decis].upper()}':=^60}\n")
+        print(f"\n{f'{titres_rapport[mode].upper()}':=^60}\n")
 
         # Affichage de solution optimale
         print(heading("Solution optimale"))
