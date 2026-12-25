@@ -38,7 +38,7 @@ def creerPL(motifs, refs, mode: str):
     return prob, var
 
 
-def modeliser_lp(prob, filename, nom_var):
+def modeliser_lp(prob, filename, varname):
     # Sauvegarder le programme linéaire dans le fichier (filename)
     prob.writeLP(filename)
 
@@ -51,7 +51,7 @@ def modeliser_lp(prob, filename, nom_var):
         modele_brut.replace("\n + ", " + ")
         .replace("\n >= ", " >= ")
         .replace("\n = ", " = ")
-        .replace(f"_{nom_var}", "_")
+        .replace(f"_{varname}", "_")
     )
 
     # Écriture sur le fichier (filename)
@@ -62,9 +62,9 @@ def modeliser_lp(prob, filename, nom_var):
 def rapport_resultatsPL(motifs, refs, mode, filename, afficher_rapport):
     # Titres des rapports selon le type de variables
     titres_rapport = {
-        LpInteger: "[ Résolution de PL en nombres entiers ]",
+        LpInteger   : "[ Résolution de PL en nombres entiers ]",
         LpContinuous: "[ Résolution de la relaxation linéaire ]",
-        LpBinary: "[ Résolution de PL en variables binaires ]",
+        LpBinary    : "[ Résolution de PL en variables binaires ]",
     }
 
     # Création du programme linéaire
@@ -86,14 +86,6 @@ def rapport_resultatsPL(motifs, refs, mode, filename, afficher_rapport):
     refs_resolus = {
         ref: -probleme.get_constraint_by_name(ref).slack for ref in refs["Réf."]
     }
-
-    if mode == LpContinuous:
-        # Prix duaux
-        prix_duaux = {
-            ref: probleme.get_constraint_by_name(ref).pi for ref in refs["Réf."]
-        }
-    else:
-        prix_duaux = None
 
     if afficher_rapport:
         # Affichage de titre
@@ -117,7 +109,12 @@ def rapport_resultatsPL(motifs, refs, mode, filename, afficher_rapport):
             print(f"{ref} : {demande + depasse:>3} >= {demande:>3}")
         print()
 
-        if prix_duaux:
+        if mode == LpContinuous:
+            # Prix duaux
+            prix_duaux = {
+                ref: probleme.get_constraint_by_name(ref).pi for ref in refs["Réf."]
+            }
+
             # Affichage des prix duaux
             print(heading("Prix duaux"))
             for dual, val in prix_duaux.items():
@@ -131,7 +128,7 @@ def rapport_resultatsPL(motifs, refs, mode, filename, afficher_rapport):
         print(heading("FIN"))
 
     # Retour des résultats
-    if prix_duaux:
+    if mode == LpContinuous:
         return z_optimal, motifs_resolus, refs_resolus, prix_duaux
     return z_optimal, motifs_resolus, refs_resolus
 
@@ -160,12 +157,17 @@ def chute_totale(supports_par_motif, chutes_par_motif):
 
 def afficher_chute_totale(motifs, motifs_resolus):
     # Dictionnaire des chutes par motif
-    chutes_par_motif = {
+    chutes_par_m = {
         motif: float(chute) for motif, chute in zip(motifs["Motif"], motifs["Chute"])
     }
 
+    supports_par_m, chutes_par_m = motifs_resolus.values(), chutes_par_m.values()
     # Calcul de chute totale
-    chute_tot = chute_totale(motifs_resolus.values(), chutes_par_motif.values())
+    chute_tot = sum(
+                    motif * chute
+                    for motif, chute
+                    in zip(supports_par_m, chutes_par_m)
+    )
 
     # Affichage de chute totale
     print(heading("Chute totale"))
@@ -383,6 +385,3 @@ def afficher_resultats_cas_R05_double(motifs, refs, z_optimal, motifs_resolus):
         print("Rien n'a changé\n")
 
     print(heading("FIN"))
-
-    # Retour des résultats
-    return z_s5, motifs_resolus_s5, refs_s5

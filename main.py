@@ -12,7 +12,6 @@ motifs = tables["CompostionsMotifs"]
 
 # Dictionnaire de composition de chaque motif
 motifs["Composition"] = motifs["Composition"].apply(parse_composition)
-
 # --------------- [ Question 1 ] -----------------
 
 # Résolution de la relaxation linéaire
@@ -26,7 +25,6 @@ z_optimal_lin, motifs_resolus_lin, refs_resolus_lin, prix_duaux = (
 z_optimal_entier, motifs_resolus_entier, refs_resolus_entier = rapport_resultatsPL(
     motifs, refs, LpInteger, "Modèle_Entier.lp", True
 )
-
 # --------------- [ Question 2 ] -----------------
 
 # Affichage de nombre de supports débités
@@ -42,7 +40,6 @@ chute_totale = afficher_chute_totale(motifs, motifs_resolus_entier)
 taille_util, taux_util = afficher_taux_utilisation(
     motifs, motifs_resolus_entier, chute_totale
 )
-
 # --------------- [ Question 3 ] -----------------
 
 # Affichage des motifs les plus utilisés
@@ -83,10 +80,7 @@ if nouv_motif_ameliorant:
 
     # Comparaison entre la solution optimale avant et après ajout de motif M37
     comparaison_solutions_optimales(z_optimal_entier, z_optimal_motif_ameliorant)
-
 # --------------- [ Question 4 ] -----------------
 
 # Résolution de PL dans le cas R05 double, puis affichage des résultats
-z_s5, motifs_resolus_s5, refs_resolus_s5 = afficher_resultats_cas_R05_double(
-    motifs, refs, z_optimal_entier, motifs_resolus_entier
-)
+afficher_resultats_cas_R05_double(motifs, refs, z_optimal_entier, motifs_resolus_entier)
