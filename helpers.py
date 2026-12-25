@@ -30,9 +30,7 @@ def creerPL(motifs, refs, mode: str):
         prob += (
             sum(
                 composition.get(ref, 0) * var[motif]
-                for composition, motif in motifs[["Composition", "Motif"]].itertuples(
-                    index=False
-                )
+                for composition, motif in motifs[["Composition", "Motif"]].itertuples(index=False)
             )
             >= demande,
             ref,
