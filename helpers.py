@@ -56,7 +56,7 @@ def modeliser_lp(prob, filename, nom_var):
         .replace(f"_{nom_var}", "_")
     )
 
-    # Ecriture sur le fichier (filename)
+    # Écriture sur le fichier (filename)
     with open(filename, "w", encoding="utf-8") as f:
         f.write(modele_style)
 
@@ -263,7 +263,7 @@ def chercher_nouveau_motif(refs, prix_duaux: dict, capacite=8000):
     )
 
     # Résolution de programme linéaire
-    prob.solve(COIN_CMD(msg=False))
+    prob.solve(solveur)
 
     # Modélisation de programme linéaire
     modeliser_lp(prob, "Nouveau_Motif.lp", "R")
