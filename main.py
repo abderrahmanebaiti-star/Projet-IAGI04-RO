@@ -1,21 +1,5 @@
 from helpers import *
 
-from helpers import (
-    parse_composition,
-    heading,
-    rapport_resultatsPL,
-    afficher_nbre_supports_debites,
-    afficher_nbre_supports_util_par_motif,
-    afficher_chute_totale,
-    afficher_taux_utilisation,
-    afficher_motifs_plus_utilises,
-    afficher_refs_demande_depass,
-    chercher_nouveau_motif,
-    verifier_nouveau_motif,
-    ajouter_motif,
-    comparaison_solutions_optimales,
-    afficher_resultats_cas_R05_double,
-)
 
 
 def main():
