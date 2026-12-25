@@ -4,7 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="f72f53b3-f2ba-47d6-ba15-a621e3d39487" name="Changes" comment="Optimize solve mode functions">
+    <list default="true" id="f72f53b3-f2ba-47d6-ba15-a621e3d39487" name="Changes" comment="?">
+      <change afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/helpers.py" beforeDir="false" afterPath="$PROJECT_DIR$/helpers.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/main.py" afterDir="false" />
     </list>
@@ -120,14 +122,6 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1795906817209</updated>
-    </task>
-    <task id="LOCAL-00019" summary="Made more readable">
-      <option name="closed" value="true" />
-      <created>1795989066685</created>
-      <option name="number" value="00019" />
-      <option name="presentableId" value="LOCAL-00019" />
-      <option name="project" value="LOCAL" />
-      <updated>1795989066685</updated>
     </task>
     <task id="LOCAL-00020" summary="Made more readable">
       <option name="closed" value="true" />
@@ -513,7 +507,15 @@
       <option name="project" value="LOCAL" />
       <updated>1798232089862</updated>
     </task>
-    <option name="localTasksCounter" value="68" />
+    <task id="LOCAL-00068" summary="?">
+      <option name="closed" value="true" />
+      <created>1798232510248</created>
+      <option name="number" value="00068" />
+      <option name="presentableId" value="LOCAL-00068" />
+      <option name="project" value="LOCAL" />
+      <updated>1798232510248</updated>
+    </task>
+    <option name="localTasksCounter" value="69" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -531,7 +533,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Add reference to max size" />
     <MESSAGE value="Remove local reference of max size" />
     <MESSAGE value="Change list behavior (full list)" />
     <MESSAGE value="Slice number of patterns to a third of the list" />
@@ -556,6 +557,7 @@
     <MESSAGE value="Remove unnecessary return to line" />
     <MESSAGE value="Delete unnecessary files" />
     <MESSAGE value="Optimize solve mode functions" />
-    <option name="LAST_COMMIT_MESSAGE" value="Optimize solve mode functions" />
+    <MESSAGE value="?" />
+    <option name="LAST_COMMIT_MESSAGE" value="?" />
   </component>
 </project>
