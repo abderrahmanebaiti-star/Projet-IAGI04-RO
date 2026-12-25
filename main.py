@@ -15,24 +15,16 @@ motifs["Composition"] = motifs["Composition"].apply(parse_composition)
 
 # --------------- [ Question 1 ] -----------------
 
-    # Résolution de la relaxation linéaire
-    z_optimal_lin, motifs_resolus_lin, refs_resolus_lin, prix_duaux = (
-        rapport_resultatsPL(
-            motifs, refs, "Continu", "Modèle_Relaxation_Linéaire.lp", True
-        )
-    )
 # Résolution de la relaxation linéaire
 z_optimal_lin, motifs_resolus_lin, refs_resolus_lin, prix_duaux = (
     rapport_resultatsPL(
+        motifs, refs, LpContinuous, "Modèle_Relaxation_Linéaire.lp", True
     )
 )
 
-    # Resolution de PL en nombres entiers
-    z_optimal_entier, motifs_resolus_entier, refs_resolus_entier = rapport_resultatsPL(
-        motifs, refs, "Entier", "Modèle_Entier.lp", True
-    )
 # Resolution de PL en nombres entiers
 z_optimal_entier, motifs_resolus_entier, refs_resolus_entier = rapport_resultatsPL(
+    motifs, refs, LpInteger, "Modèle_Entier.lp", True
 )
 
 # --------------- [ Question 2 ] -----------------
@@ -80,20 +72,13 @@ if nouv_motif_ameliorant:
         motifs_avec_nouv_motif, nouv_motif, taille_nouv_motif
     )
 
-        # Resolution de PL en nombres entiers avec le motif améliorant
-        (
-            z_optimal_motif_ameliorant,
-            motifs_resolus_motif_ameliorant,
-            refs_resolus_motif_ameliorant,
-        ) = rapport_resultatsPL(
-            motifs_ameliorant, refs, "Entier", "Modèle_Entier_Motif_Améliorant.lp", True
-        )
     # Resolution de PL en nombres entiers avec le motif améliorant
     (
         z_optimal_motif_ameliorant,
         motifs_resolus_motif_ameliorant,
         refs_resolus_motif_ameliorant,
     ) = rapport_resultatsPL(
+        motifs_ameliorant, refs, LpInteger, "Modèle_Entier_Motif_Améliorant.lp", True
     )
 
     # Comparaison entre la solution optimale avant et après ajout de motif M37

@@ -14,20 +14,12 @@ def heading(message: str):
     return f"{f' [ {message} ] ':=^60}\n"
 
 
-def creerPL(motifs, refs, type_var_decis: str):
+def creerPL(motifs, refs, mode: str):
     # Initialisation de problème
     prob = LpProblem("Cartes", LpMinimize)
 
-    # Détermination de type des variables de décision
-    if type_var_decis.title() == "Entier":
-        type_var_decis = LpInteger
-    elif type_var_decis.title() == "Continu":
-        type_var_decis = LpContinuous
-    else:
-        type_var_decis = LpBinary
-
     # Création des variables de décision
-    var = prob.add_variable_dicts("m", motifs["Motif"], lowBound=0, cat=type_var_decis)
+    var = prob.add_variable_dicts("m", motifs["Motif"], lowBound=0, cat=mode)
 
     # Fonction objectif
     prob += lpSum(var), "Nombre_Cartes"
@@ -71,9 +63,9 @@ def modeliser_lp(prob, filename, nom_var):
 def rapport_resultatsPL(motifs, refs, type_var_decis, filename, afficher_rapport):
     # Titres des rapports selon le type de variables
     titres_rapport = {
-        "Entier": "[ Résolution de PL en nombres entiers ]",
-        "Continu": "[ Résolution de la relaxation linéaire ]",
-        "Binaire": "[ Résolution de PL en variables binaires ]",
+        LpInteger: "[ Résolution de PL en nombres entiers ]",
+        LpContinuous: "[ Résolution de la relaxation linéaire ]",
+        LpBinary: "[ Résolution de PL en variables binaires ]",
     }
 
     # Création du programme linéaire
@@ -96,7 +88,7 @@ def rapport_resultatsPL(motifs, refs, type_var_decis, filename, afficher_rapport
         ref: -probleme.get_constraint_by_name(ref).slack for ref in refs["Réf."]
     }
 
-    if type_var_decis == "Continu":
+    if mode == LpContinuous:
         # Prix duaux
         prix_duaux = {
             ref: probleme.get_constraint_by_name(ref).pi for ref in refs["Réf."]
@@ -366,7 +358,7 @@ def afficher_resultats_cas_R05_double(motifs, refs, z_optimal, motifs_resolus):
 
     # Résolution de problème linéaire (cas R05 double) (sans afficher le rapport)
     z_s5, motifs_resolus_s5, refs_s5 = rapport_resultatsPL(
-        motifs, refs_s5, "Entier", "Modèle_Scénario_R05_Double.lp", False
+        motifs, refs_s5, LpInteger, "Modèle_Scénario_R05_Double.lp", False
     )
 
     # Affichage de comparaison entre demande et nombre de supports débités initiale et double
