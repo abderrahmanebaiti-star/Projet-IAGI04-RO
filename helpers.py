@@ -320,7 +320,7 @@ def ajouter_motif(motifs, nouveau_motif: dict, taille_nouv_motif):
 
 
 def comparaison_solutions_optimales(z_optimal_old, z_optimal_new, tol=1e-6):
-    diff = z_optimal_old - z_optimal_new
+    diff = abs(z_optimal_new - z_optimal_new)
 
     print(heading("Comparaison des solutions optimales"))
     print(heading("(Avant et après ajout de motif)"))
@@ -337,7 +337,7 @@ def comparaison_solutions_optimales(z_optimal_old, z_optimal_new, tol=1e-6):
     elif diff < -tol:
         print("Non amélioration de solution optimale")
         print(
-            f"Augmentation des cartes : {z_optimal_new} - {z_optimal_old} = {-diff} cartes\n"
+            f"Augmentation des cartes : {z_optimal_new} - {z_optimal_old} = {diff} cartes\n"
         )
 
     # Si les deux solutions sont égaux
