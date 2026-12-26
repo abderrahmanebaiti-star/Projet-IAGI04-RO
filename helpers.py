@@ -291,7 +291,7 @@ def verifier_nouveau_motif(nouv_motif, cout_reduit):
     )
     print(f"Nouveau motif: {combination_motif}")
 
-    # 1e-6 = 1 * 10^(-6) = 0.000001
+    # Erreur de calcul Python pour les float : 0 ≃ 1e-6 = 1 * 10^(-6) = 0.000001
     if cout_reduit < -1e-6:
         print("Ce nouveau motif est améliorant !")
         return True
