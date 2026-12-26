@@ -34,7 +34,7 @@ def heading(message: str):
     return f"{f' [ {message} ] ':=^60}\n"
 
 
-def creerPL(motifs, refs, mode: str):
+def creerPL(motifs, refs, mode):
     # Initialisation de problème
     prob = LpProblem("Cartes", LpMinimize)
 
