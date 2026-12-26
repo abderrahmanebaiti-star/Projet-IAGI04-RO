@@ -1,3 +1,4 @@
+import os
 from pulp import *
 import pandas as pd
 
@@ -150,7 +151,7 @@ def modeliser_lp(prob, filename, varname):
         f.write(modele_style)
 
 
-def rapport_resultatsPL(motifs, refs, mode, filename, afficher_rapport):
+def rapport_resultatsPL(motifs, refs, mode, filename, afficher_rapport=True):
     # Titres des rapports selon le type de variables
     titres_rapport = {
         LpInteger   : "[ Résolution de PL en nombres entiers ]",
@@ -189,7 +190,7 @@ def rapport_resultatsPL(motifs, refs, mode, filename, afficher_rapport):
         # Affichage des valeurs optimales des variables de décision (motifs)
         print(heading("Valeurs optimales des variables de décision (m_j)"))
         for motif, resultat in motifs_resolus.items():
-            print(f"{motif.replace("M", "m_")} = {resultat:.4g}")
+            print(f"{motif.replace("M", "m_")} = {resultat:<2.4g}")
         print()
 
         # Affichage de demandes satisfaites
@@ -228,7 +229,7 @@ def rapport_resultatsPL(motifs, refs, mode, filename, afficher_rapport):
 def afficher_nbre_supports_debites(n):
     # Affichage de nombre de supports débités (Solution optimale)
     print(heading("Nombre total de supports débités"))
-    print(f"nbre_total_supports_debite = {n}\n")
+    print(f"Entier z* = {n}\n")
     print(heading("FIN"))
 
 
@@ -236,7 +237,7 @@ def afficher_nbre_supports_util_par_motif(motifs_resolus):
     # Affichage de nombre de supports utilisés selon chaque motif ({Mj : m_j})
     print(heading("Nombre de supports utilisés pour chaque motif"))
     for motif, resultat in motifs_resolus.items():
-        print(f"{motif} : {resultat:>2} supports")
+        print(f"{motif} : {int(resultat):>4} supports")
     print()
     print(heading("FIN"))
 
@@ -255,11 +256,13 @@ def afficher_chute_totale(motifs, motifs_resolus):
 
     supports_par_m, chutes_par_m = motifs_resolus.values(), chutes_par_m.values()
     # Calcul de chute totale
-    chute_tot = sum(
-                    motif * chute
-                    for motif, chute
-                    in zip(supports_par_m, chutes_par_m)
-    )
+    chute_tot = int(
+                    sum(
+                        motif * chute
+                        for motif, chute
+                        in zip(supports_par_m, chutes_par_m)
+                    )
+                )
 
     # Affichage de chute totale
     print(heading("Chute totale"))
@@ -309,7 +312,7 @@ def afficher_motifs_plus_utilises(motifs, motifs_resolus, top):
     )[: top]
 
     # Affichage des motifs les plus utilisés
-    print(heading("Le tiers des motifs les plus utilisés"))
+    print(heading(f"Les motifs les plus utilisés (Top {top})"))
     print(f"{", ".join(plus_utilise)}\n")
 
     print(heading("FIN"))
@@ -414,7 +417,7 @@ def ajouter_motif(motifs, nouveau_motif: dict, taille_nouv_motif):
 
 
 def comparaison_solutions_optimales(z_optimal_old, z_optimal_new, tol=1e-6):
-    diff = abs(z_optimal_old - z_optimal_new)
+    diff = z_optimal_old - z_optimal_new
 
     print(heading("Comparaison des solutions optimales"))
     print(heading("(Avant et après ajout de motif)"))
