@@ -5,7 +5,7 @@ solveur= COIN_CMD(msg=False)
 
 def parse_composition(composition):
     return {
-        ref: float(nb)
+        ref: int(nb)
         for ref_non_parsee in composition.split(", ")
         for ref, nb in [ref_non_parsee.split(" x")]
     }
@@ -93,20 +93,21 @@ def rapport_resultatsPL(motifs, refs, mode, filename, afficher_rapport):
 
         # Affichage de solution optimale
         print(heading("Solution optimale"))
-        print(f"z* = {z_optimal}\n")
+        print(f"z* = {z_optimal:.5g}\n")
 
         # Affichage des valeurs optimales des variables de décision (motifs)
         print(heading("Valeurs optimales des variables de décision (m_j)"))
         for motif, resultat in motifs_resolus.items():
-            print(f"{motif.replace("M", "m_")} = {resultat:>2}")
+            print(f"{motif.replace("M", "m_")} = {resultat:.4g}")
         print()
 
         # Affichage de demandes satisfaites
         print(heading("Demandes satisfaites"))
+        fix_format = 6 if mode == LpContinuous else 3
         for (ref, depasse), demande in zip(
             refs_resolus.items(), refs["Demande (pces)"]
         ):
-            print(f"{ref} : {demande + depasse:>3} >= {demande:>3}")
+            print(f"{ref} : {demande + depasse:<{fix_format}.5g} >= {demande:>3}")
         print()
 
         if mode == LpContinuous:
@@ -118,7 +119,7 @@ def rapport_resultatsPL(motifs, refs, mode, filename, afficher_rapport):
             # Affichage des prix duaux
             print(heading("Prix duaux"))
             for dual, val in prix_duaux.items():
-                print(f"{dual} : {val:>3}")
+                print(f"{dual} : {val:.2g}")
             print()
 
         # Afficher le nom de fichier .lp
@@ -130,7 +131,7 @@ def rapport_resultatsPL(motifs, refs, mode, filename, afficher_rapport):
     # Retour des résultats
     if mode == LpContinuous:
         return z_optimal, motifs_resolus, refs_resolus, prix_duaux
-    return z_optimal, motifs_resolus, refs_resolus
+    return int(z_optimal), motifs_resolus, refs_resolus
 
 
 def afficher_nbre_supports_debites(n):
@@ -144,7 +145,7 @@ def afficher_nbre_supports_util_par_motif(motifs_resolus):
     # Affichage de nombre de supports utilisés selon chaque motif ({Mj : m_j})
     print(heading("Nombre de supports utilisés pour chaque motif"))
     for motif, resultat in motifs_resolus.items():
-        print(f"{motif} = {resultat:>2} supports")
+        print(f"{motif} : {resultat:>2} supports")
     print()
     print(heading("FIN"))
 
@@ -158,7 +159,7 @@ def chute_totale(supports_par_motif, chutes_par_motif):
 def afficher_chute_totale(motifs, motifs_resolus):
     # Dictionnaire des chutes par motif
     chutes_par_m = {
-        motif: float(chute) for motif, chute in zip(motifs["Motif"], motifs["Chute"])
+        motif: int(chute) for motif, chute in zip(motifs["Motif"], motifs["Chute"])
     }
 
     supports_par_m, chutes_par_m = motifs_resolus.values(), chutes_par_m.values()
@@ -286,7 +287,7 @@ def chercher_nouveau_motif(refs, prix_duaux: dict, capacite=8000):
 def verifier_nouveau_motif(nouv_motif, cout_reduit):
     # Afficher le nouveau motif
     combination_motif = ", ".join(
-        f"{motif} x{round(coeff)}" for motif, coeff in nouv_motif.items() if coeff > 0
+        f"{motif}×{round(coeff)}" for motif, coeff in nouv_motif.items() if coeff > 0
     )
     print(f"Nouveau motif: {combination_motif}")
 
@@ -329,7 +330,7 @@ def comparaison_solutions_optimales(z_optimal_old, z_optimal_new, tol=1e-6):
     if diff > tol:
         print("Amélioration de solution optimale !")
         print(
-            f"Réduction des cartes : {z_optimal_old:.2f} - {z_optimal_new:.2f} = {diff:.2f} cartes"
+            f"Réduction des cartes : {z_optimal_old} - {z_optimal_new} = {diff} cartes"
         )
         print(f"Gain relatif : {diff / z_optimal_old * 100:.2f} %\n")
 
@@ -337,7 +338,7 @@ def comparaison_solutions_optimales(z_optimal_old, z_optimal_new, tol=1e-6):
     elif diff < -tol:
         print("Non amélioration de solution optimale")
         print(
-            f"Augmentation des cartes : {z_optimal_new:.2f} - {z_optimal_old:.2f} = {-diff:.2f} cartes\n"
+            f"Augmentation des cartes : {z_optimal_new} - {z_optimal_old} = {-diff} cartes\n"
         )
 
     # Si les deux solutions sont égaux
