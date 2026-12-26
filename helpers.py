@@ -11,6 +11,7 @@ def parse_composition(composition):
     }
 
 def verifier_donnees(motifs, refs):
+    capacite = 8000
     assert all(
                sum(
                    nb * refs.loc[refs["Réf."] == ref, "Taille"].iloc[0]
@@ -20,12 +21,12 @@ def verifier_donnees(motifs, refs):
                ), "Il y a des tailles incohérents"
     print("Tous les tailles sont vérifiés.")
     assert all(
-               t_i + chute == 8000
+               t_i + chute == capacite
                for t_i, chute in zip(motifs["Taille utilisée"], motifs["Chute"])
                ), "Quelques chutes ne sont pas cohérents"
     print("Tous les chutes sont cohérents.")
     assert all(
-                chute < 8000 for chute in motifs["Chute"]
+                chute < capacite for chute in motifs["Chute"]
                ), "Il y a des tailles qui dépassent celle de la carte."
     print("Tous les chutes sont positifs et inférieurs à la taille exigée.")
 
