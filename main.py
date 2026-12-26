@@ -43,7 +43,7 @@ taille_util, taux_util = afficher_taux_utilisation(
 # --------------- [ Question 3 ] -----------------
 
 # Affichage des motifs les plus utilisés
-afficher_motifs_plus_utilises(motifs, motifs_resolus_entier)
+afficher_motifs_plus_utilises(motifs, motifs_resolus_entier, len(motifs_resolus_entier) // 3)
 
 # Affichage des références à demande dépassé
 afficher_refs_demande_depass(refs_resolus_entier)

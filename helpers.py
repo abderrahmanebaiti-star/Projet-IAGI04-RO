@@ -211,11 +211,11 @@ def afficher_taux_utilisation(motifs, motifs_resolus, chute_tot):
     return taille_util, taux_util
 
 
-def afficher_motifs_plus_utilises(motifs, motifs_resolus):
+def afficher_motifs_plus_utilises(motifs, motifs_resolus, top):
     # Détermination des motifs les plus utilisés
     plus_utilise = sorted(
         motifs["Motif"], key=lambda motif: motifs_resolus[motif], reverse=True
-    )[: len(motifs_resolus) // 3]
+    )[: top]
 
     # Affichage des motifs les plus utilisés
     print(heading("Le tiers des motifs les plus utilisés"))
