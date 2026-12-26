@@ -12,6 +12,11 @@ motifs = tables["CompostionsMotifs"]
 
 # Dictionnaire de composition de chaque motif
 motifs["Composition"] = motifs["Composition"].apply(parse_composition)
+
+# Vérification de la cohérence des données
+verifier_donnees(motifs, refs)
+
+
 # --------------- [ Question 1 ] -----------------
 
 # Résolution de la relaxation linéaire
