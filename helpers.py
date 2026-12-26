@@ -356,7 +356,7 @@ def afficher_resultats_cas_R05_double(motifs, refs, z_optimal, motifs_resolus):
     refs_s5 = refs.copy()
     demande_initiale = refs_s5.at[4, "Demande (pces)"]
     refs_s5.at[4, "Demande (pces)"] *= 2
-    print(f"{refs_s5.to_string()}\n")
+    print(refs_s5.head(6).to_string(index=False), end="\n...\n")
 
     # Résolution de problème linéaire (cas R05 double) (sans afficher le rapport)
     z_s5, motifs_resolus_s5, refs_s5 = rapport_resultatsPL(
