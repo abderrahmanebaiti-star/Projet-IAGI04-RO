@@ -315,6 +315,9 @@ def ajouter_motif(motifs, nouveau_motif: dict, taille_nouv_motif):
         "Chute": 8000 - taille_nouv_motif,
     }
 
+    # Vérification
+    assert nouveau_motif["Chute"] > 0, "Taille supérieure à la taille exigée"
+
     # Ajout de nouveau motif dans le DataFrame motifs puis retour des résultats
     return pd.concat([motifs, pd.DataFrame([nouveau_motif])], ignore_index=True)
 
