@@ -10,6 +10,24 @@ def parse_composition(composition):
         for ref, nb in [ref_non_parsee.split(" x")]
     }
 
+def verifier_donnees(motifs, refs):
+    assert all(
+               sum(
+                   nb * refs.loc[refs["Réf."] == ref, "Taille"].iloc[0]
+                   for ref, nb in comp.items()
+                    ) == t_i
+               for comp, t_i in zip(motifs["Composition"], motifs["Taille utilisée"])
+               ), "Il y a des tailles incohérents"
+    print("Tous les tailles sont vérifiés.")
+    assert all(
+               t_i + chute == 8000
+               for t_i, chute in zip(motifs["Taille utilisée"], motifs["Chute"])
+               ), "Quelques chutes ne sont pas cohérents"
+    print("Tous les chutes sont cohérents.")
+    assert all(
+                chute < 8000 for chute in motifs["Chute"]
+               ), "Il y a des tailles qui dépassent celle de la carte."
+    print("Tous les chutes sont positifs et inférieurs à la taille exigée.")
 
 def heading(message: str):
     return f"{f' [ {message} ] ':=^60}\n"
