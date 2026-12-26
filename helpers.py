@@ -3,6 +3,78 @@ import pandas as pd
 
 solveur= COIN_CMD(msg=False)
 
+a_propos_texte = """Ce programme Python a été développé dans le cadre du
+Projet 4, sous le nom :
+
+« Découpe de modèles en fragments placés sur cartes GPU »
+
+Ce projet s'inscrit dans le cadre des mini-projets de
+Recherche Opérationnelle.
+
+* Objectifs :
+Modéliser le problème étudié à l'aide de la programmation
+linéaire, déterminer une solution optimale et analyser
+les résultats obtenus.
+
+* Réalisé par: Baiti Abderrahmane & Grandi Abdellah
+* Version: v1.0
+* Filière: IAGI
+* Année Universitaire: 2026/2027
+            """
+
+
+def clear_screen():
+    # 'nt' pour Windows;  sinon, Linux ou macOS
+    os.system('cls' if os.name == 'nt' else 'clear')
+
+
+def afficher_menu():
+    liste_choix = {0: "Quitter", 1: "Commencer", 2: "A propos"}
+
+    print(heading("Projet 4 - R.O"))
+    print("1- Commencer")
+    print("2- A propos")
+    print("0- Quitter\n")
+    print(heading("v1.0 - Dec 2026"))
+
+    while True:
+        try:
+            choix = int(input("--> Choix: "))
+        except ValueError:
+            print("Choix invalide!\n")
+        else:
+            if choix not in liste_choix:
+                print("Choix invalide!\n")
+            else:
+                break
+
+    return liste_choix, choix
+
+
+def continuer(message):
+    input(f"--> {message}")
+
+
+def confirmation(message):
+    while True:
+        choix = input(f"--> {message} [y/n]: ").strip().lower()
+
+        if choix in ["y", "o", "yes","oui"]:
+            return 1
+        elif choix in ["n", "no", "non"]:
+            return 0
+        else:
+            print("Choix invalide!\n")
+
+
+def a_propos():
+    print(heading("A PROPOS"))
+
+    print(a_propos_texte)
+
+    print(heading("FIN"))
+
+
 def parse_composition(composition):
     return {
         ref: int(nb)
@@ -122,7 +194,7 @@ def rapport_resultatsPL(motifs, refs, mode, filename, afficher_rapport):
 
         # Affichage de demandes satisfaites
         print(heading("Demandes satisfaites"))
-        fix_format = 6 if mode == LpContinuous else 3
+        fix_format: int = 6 if mode == LpContinuous else 3
         for (ref, depasse), demande in zip(
             refs_resolus.items(), refs["Demande (pces)"]
         ):
@@ -306,7 +378,7 @@ def chercher_nouveau_motif(refs, prix_duaux: dict, capacite=8000):
 def verifier_nouveau_motif(nouv_motif, cout_reduit):
     # Afficher le nouveau motif
     combination_motif = ", ".join(
-        f"{motif}×{round(coeff)}" for motif, coeff in nouv_motif.items() if coeff > 0
+        f"{motif} x{round(coeff)}" for motif, coeff in nouv_motif.items() if coeff > 0
     )
     print(f"Nouveau motif: {combination_motif}")
 
