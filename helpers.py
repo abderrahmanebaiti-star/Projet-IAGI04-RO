@@ -273,15 +273,15 @@ def chercher_nouveau_motif(refs, prix_duaux: dict, capacite=8000):
     nouv_motif = {ref: v.varValue for ref, v in variables.items()}
 
     # Solution optimale
-    z_optimal = value(prob.objective)
+    w_optimal = value(prob.objective)
 
     # Taille de nouveau motif (en Mo)
     taille_nouv_motif = sum(tailles_refs[ref] * nouv_motif[ref] for ref in nouv_motif)
 
     # Cout réduit (s'il est négatif donc cette solution est bénéfique)
-    cout_reduit = 1 - z_optimal
+    cout_reduit = 1 - w_optimal
 
-    return z_optimal, nouv_motif, taille_nouv_motif, cout_reduit
+    return w_optimal, nouv_motif, taille_nouv_motif, cout_reduit
 
 
 def verifier_nouveau_motif(nouv_motif, cout_reduit):
