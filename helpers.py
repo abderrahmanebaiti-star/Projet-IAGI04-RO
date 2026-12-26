@@ -305,8 +305,7 @@ def verifier_nouveau_motif(nouv_motif, cout_reduit):
 
 def ajouter_motif(motifs, nouveau_motif: dict, taille_nouv_motif):
     # Trouver le numéro de dernier motif
-    dernier_numero_motif = motifs["Motif"].str[1:].astype(int).max()
-    nouveau_numero_motif = dernier_numero_motif + 1
+    nouveau_numero_motif = len(motifs["Motif"]) + 1
 
     # Creation de nouveau motif en format convenable pour l'ajouter dans le DataFrame motifs
     nouveau_motif = {
