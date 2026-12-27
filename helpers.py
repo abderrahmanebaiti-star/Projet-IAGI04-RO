@@ -463,6 +463,7 @@ def verifier_nouveau_motif(nouv_motif, sol_optimal):
 
 
 def ajouter_motif(motifs, nouveau_motif: dict, taille_nouv_motif):
+    capacite = 8000
     # Trouver le numéro de dernier motif
     nouveau_numero_motif = len(motifs["Motif"]) + 1
 
@@ -471,7 +472,7 @@ def ajouter_motif(motifs, nouveau_motif: dict, taille_nouv_motif):
         "Motif": f"M{nouveau_numero_motif:02d}",
         "Composition": nouveau_motif,
         "Taille utilisée": taille_nouv_motif,
-        "Chute": 8000 - taille_nouv_motif,
+        "Chute": capacite - taille_nouv_motif,
     }
 
     # Vérification
