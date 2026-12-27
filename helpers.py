@@ -444,7 +444,6 @@ def verifier_nouveau_motif(nouv_motif, sol_optimal):
     print(f"Nouveau motif: {combination_motif}\n")
     print(f"Coût réduit = 1 - {sol_optimal:.5g} = {cout_reduit:.5g}\n")
 
-    # Erreur de calcul Python pour les float : 0 ≃ 1e-6 = 1 * 10^(-6) = 0.000001
     if cout_reduit < 0:
         print("Ce nouveau motif est améliorant ! (cout_reduit < 0)\n")
         return True
