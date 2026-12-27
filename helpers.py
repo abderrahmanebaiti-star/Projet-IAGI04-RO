@@ -161,6 +161,7 @@ def modeliser_lp(prob, filename, varname):
     modele_style = (
         modele_brut.replace("\n + ", " + ")
         .replace("\n >= ", " >= ")
+        .replace("\n <=", " <= ")
         .replace("\n = ", " = ")
         .replace(f"_{varname}", "_")
     )
