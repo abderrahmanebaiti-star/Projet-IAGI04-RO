@@ -2,7 +2,12 @@ import os
 from pulp import *
 import pandas as pd
 
+DOSSIER_SORTIE = "programmes_lineaires"
+
+os.makedirs(DOSSIER_SORTIE, exist_ok=True)
+
 solveur = COIN_CMD(msg=False)
+
 a_propos_texte = """Ce programme Python a été développé dans le cadre du
 Projet 4, sous le nom :
 
@@ -177,8 +182,11 @@ def rapport_resultatsPL(motifs, refs, mode, filename, afficher_rapport):
     # Création du programme linéaire
     probleme, m = creerPL(motifs, refs, mode)
 
+    # Chemin de fichier .lp
+    path_lp = os.path.join(DOSSIER_SORTIE, filename)
+
     # Modélisation du programme linéaire
-    modeliser_lp(probleme, filename, "M")
+    modeliser_lp(probleme, path_lp, "M")
 
     # Résolution de problème
     probleme.solve(solveur)
@@ -230,7 +238,7 @@ def rapport_resultatsPL(motifs, refs, mode, filename, afficher_rapport):
             print()
 
         # Afficher le nom de fichier .lp
-        print(f"Voir le modèle maître dans le fichier: '{filename}'\n")
+        print(f"Voir le modèle maître dans le fichier: '{path_lp}'\n")
 
         # Fin rapport
         print(heading("FIN"))
@@ -379,8 +387,11 @@ def chercher_nouveau_motif(refs, prix_duaux: dict, capacite=8000):
     # Résolution de programme linéaire
     prob.solve(solveur)
 
+    # Chemin de fichier .lp
+    path_lp = os.path.join(DOSSIER_SORTIE, "Nouveau_Motif.lp")
+
     # Modélisation de programme linéaire
-    modeliser_lp(prob, "Nouveau_Motif.lp", "R")
+    modeliser_lp(prob, path_lp, "R")
 
     # Nouveau motif obtenu
     nouv_motif = {ref: v.varValue for ref, v in variables.items()}
@@ -413,8 +424,11 @@ def rapport_nouveau_motifPL(sol_optimal, nouv_motif, filename):
         print(f"{ref.replace("R", "r_")} = {resultat:.4g}")
     print()
 
+    # Chemin de fichier .lp
+    path_lp = os.path.join(DOSSIER_SORTIE, filename)
+
     # Afficher le nom de fichier .lp
-    print(f"Voir le modèle maître dans le fichier: '{filename}'\n")
+    print(f"Voir le modèle maître dans le fichier: '{path_lp}'\n")
 
     # Vérification de nouveau motif par le coût réduit
     nouv_motif_ameliorant = verifier_nouveau_motif(nouv_motif, sol_optimal)
@@ -502,15 +516,19 @@ def afficher_resultats_cas_R05_double(motifs, refs, z_optimal, motifs_resolus):
     refs_s5 = refs.copy()
     demande_initiale = refs_s5.at[4, "Demande (pces)"]
     refs_s5.at[4, "Demande (pces)"] *= 2
-    print(refs_s5.head(6).to_string(index=False), end="\n...\n")
+    print(refs_s5.head(6).to_string(index=False), end="\n...\n\n")
 
     # Résolution de problème linéaire (cas R05 double) (sans afficher le rapport)
     z_s5, motifs_resolus_s5, refs_s5 = rapport_resultatsPL(
         motifs, refs_s5, LpInteger, "Modèle_Scénario_R05_Double.lp", False
     )
 
+    # Chemin de fichier .lp
+    path_lp = os.path.join(DOSSIER_SORTIE, "Modèle_Scénario_R05_Double.lp")
+
+    print(f"Voir le modèle maître dans le fichier: '{path_lp}'\n")
     # Affichage de comparaison entre demande et nombre de supports débités initiale et double
-    print(f"Demande de R05 : {demande_initiale} -> {2 * demande_initiale}")
+    print(f"Demande de R05 : {demande_initiale} -> {2 * demande_initiale}\n")
     print(f"Nombre de supports débités : {z_s5} (avant : {z_optimal})\n")
 
     # Dictionnaire de changements des motifs résolus après doublement de R05
