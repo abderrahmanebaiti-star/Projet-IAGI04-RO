@@ -105,21 +105,21 @@ def verifier_donnees(motifs, refs):
         )
         == t_i
         for comp, t_i in zip(motifs["Composition"], motifs["Taille utilisée"])
-    ), "Il y a des tailles incohérents"
-    print("Tous les tailles sont vérifiés.")
+    ), "Il y a des tailles incohérentes"
+    print("Tous les tailles sont vérifiées.")
 
     # Vérification de la cohérence des chutes
     assert all(
        t_i + chute == capacite
        for t_i, chute in zip(motifs["Taille utilisée"], motifs["Chute"])
-   ), "Quelques chutes ne sont pas cohérents"
-    print("Tous les chutes sont cohérents.")
+   ), "Quelques chutes ne sont pas cohérentes"
+    print("Tous les chutes sont cohérentes.")
 
     # Vérification de la validité des chutes
     assert all(
         chute < capacite for chute in motifs["Chute"]
     ), "Il y a des tailles qui dépassent celle de la carte."
-    print("Tous les chutes sont positifs et inférieurs à la taille exigée.")
+    print("Tous les chutes sont positives et inférieures à la taille exigée.")
 
 
 def heading(message: str):
@@ -336,7 +336,7 @@ def afficher_motifs_plus_utilises(motifs, motifs_resolus, top):
 
 
 def afficher_refs_demande_depass(refs_resolus):
-    # Triage des références résolus par dépassement en ordre décroissant
+    # Triage des références résolues par dépassement en ordre décroissant
     refs_resolus_triee = sorted(
         refs_resolus, key=lambda r: refs_resolus[r], reverse=True
     )
