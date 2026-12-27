@@ -1,4 +1,3 @@
-from helpers import *
 from questions import *
 
 # ---------- [ Extraction et vérification des données ] ----------
