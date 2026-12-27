@@ -234,7 +234,7 @@ def rapport_resultatsPL(motifs, refs, mode, filename, afficher_rapport):
             # Affichage des prix duaux
             print(heading("Prix duaux"))
             for dual, val in prix_duaux.items():
-                print(f"{dual} : {val:.5g}")
+                print(f"{dual} = {val:.4g}")
             print()
 
         # Afficher le nom de fichier .lp
@@ -277,7 +277,7 @@ def afficher_chute_totale(motifs, motifs_resolus):
 
     # Affichage de chute totale
     print(heading("CHUTE TOTALE"))
-    print(f"chute_totale = {chute_tot:.5g}\n")
+    print(f"chute_totale = {chute_tot:.5g} Mo\n")
 
     print(heading("FIN"))
 
@@ -442,7 +442,7 @@ def verifier_nouveau_motif(nouv_motif, sol_optimal):
         f"{motif}×{round(coeff)}" for motif, coeff in nouv_motif.items() if coeff > 0
     )
     print(f"Nouveau motif: {combination_motif}\n")
-    print(f"Coût réduit = 1 - {sol_optimal:.5g} = {cout_reduit:.5g}\n")
+    print(f"Coût réduit = 1 - {sol_optimal:.4g} = {cout_reduit:.4g}\n")
 
     if cout_reduit < 0:
         print("Ce nouveau motif est améliorant ! (cout_reduit < 0)\n")
