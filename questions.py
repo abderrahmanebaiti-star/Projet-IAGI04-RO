@@ -1,6 +1,5 @@
 from helpers import *
 
-
 # --------------- [ Question 1 ] -----------------
 
 
@@ -13,7 +12,7 @@ def q1(motifs, refs):
     )
 
     # Page suivante
-    if confirmation("Passer à la page suivante? (Resolution de PL en nombres entiers)"):
+    if confirmation("Passer à la page suivante? (Résolution de PL en nombres entiers)"):
         clear_screen()
     else:
         return False, None
@@ -24,7 +23,7 @@ def q1(motifs, refs):
     )
 
     # Page suivante
-    if confirmation("Passer à la page suivante? (Nombre de supports débités)"):
+    if confirmation("Passer à la page suivante? (Nombre total de supports débités)"):
         clear_screen()
     else:
         return False, None
@@ -49,7 +48,7 @@ def q2(motifs, z_optimal_entier, motifs_resolus_entier):
 
     # Page suivante
     if confirmation(
-        "Passer à la page suivante? (Nombre de supports utilisés selon chaque motif)"
+        "Passer à la page suivante? (Nombre de supports utilisés pour chaque motif)"
     ):
         clear_screen()
     else:
@@ -79,7 +78,9 @@ def q2(motifs, z_optimal_entier, motifs_resolus_entier):
     )
 
     # Page suivante
-    if confirmation("Passer à la page suivante? (Motifs les plus utilisés)"):
+    if confirmation(
+        "Passer à la page suivante? (Le tiers des motifs les plus utilisés)"
+    ):
         clear_screen()
     else:
         return False, None
@@ -104,7 +105,7 @@ def q3(
     )
 
     # Page suivante
-    if confirmation("Passer à la page suivante? (Références à demande dépassé)"):
+    if confirmation("Passer à la page suivante? (Références à demande dépassée)"):
         clear_screen()
     else:
         return False, None
@@ -177,7 +178,7 @@ def q3(
         sol_optimal_nouv_motif,
         nouv_motif,
         taille_nouv_motif,
-        1- sol_optimal_nouv_motif,
+        1 - sol_optimal_nouv_motif,
         nouv_motif_ameliorant,
     )
 

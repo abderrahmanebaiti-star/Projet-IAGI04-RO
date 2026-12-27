@@ -19,11 +19,3 @@ Pour exécuter le programme principal, utilisez la commande suivante dans le ter
 ```bash
 python main.py
 ```
-
-### Exécution avec sauvegarde de la sortie
-
-Pour exécuter le programme principal tout en affichant sa sortie dans le terminal et en la sauvegardant dans un fichier `output.txt`, utilisez la commande suivante :
-
-```bash
-python main.py | tee output.txt
-```

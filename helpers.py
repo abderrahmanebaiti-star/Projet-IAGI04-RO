@@ -17,7 +17,7 @@ linéaire, déterminer une solution optimale et analyser
 les résultats obtenus.
 
 * Réalisé par: Baiti Abderrahmane & Grandi Abdellah
-* Version: v1.0
+* Version: v1.1
 * Filière: IAGI
 * Année Universitaire: 2026/2027
             """
@@ -37,12 +37,12 @@ def afficher_menu():
     print("1) Commencer\n")
     print("2) A propos\n")
     print("0) Quitter\n")
-    print(heading("v1.0"))
+    print(heading("v1.1"))
 
     # Demande de choix de l'utilisateur
     while True:
         try:
-            choix = int(input("--> Choix: "))
+            choix = int(input("--> Veuillez saisir le numéro de l'option souhaitée : "))
         except ValueError:
             print("Choix invalide!\n")
         else:
@@ -93,27 +93,28 @@ def verifier_donnees(motifs, refs):
 
     # Vérification des tailles
     assert all(
-               sum(
-                   nb * refs.loc[refs["Réf."] == ref, "Taille"].iloc[0]
-                   for ref, nb in comp.items()
-                    ) == t_i
-               for comp, t_i in zip(motifs["Composition"], motifs["Taille utilisée"])
-               ), "Il y a des tailles incohérents"
+        sum(
+            nb * refs.loc[refs["Réf."] == ref, "Taille"].iloc[0]
+            for ref, nb in comp.items()
+        )
+        == t_i
+        for comp, t_i in zip(motifs["Composition"], motifs["Taille utilisée"])
+    ), "Il y a des tailles incohérents"
     print("Tous les tailles sont vérifiés.")
 
     # Vérification de la cohérence des chutes
     assert all(
-               t_i + chute == capacite
-               for t_i, chute in zip(motifs["Taille utilisée"], motifs["Chute"])
-               ), "Quelques chutes ne sont pas cohérents"
+        t_i + chute == capacite
+        for t_i, chute in zip(motifs["Taille utilisée"], motifs["Chute"])
+    ), "Quelques chutes ne sont pas cohérents"
     print("Tous les chutes sont cohérents.")
 
     # Vérification de la validité des chutes
     assert all(
-                chute < capacite for chute in motifs["Chute"]
-               ), "Il y a des tailles qui dépassent celle de la carte."
+        chute < capacite for chute in motifs["Chute"]
+    ), "Il y a des tailles qui dépassent celle de la carte."
     print("Tous les chutes sont positifs et inférieurs à la taille exigée.")
-    
+
 
 def heading(message: str):
     return f"{f' [ {message} ] ':=^60}\n"
@@ -225,7 +226,7 @@ def rapport_resultatsPL(motifs, refs, mode, filename, afficher_rapport):
             # Affichage des prix duaux
             print(heading("Prix duaux"))
             for dual, val in prix_duaux.items():
-                print(f"{dual} : {val:.2g}")
+                print(f"{dual} : {val}")
             print()
 
         # Afficher le nom de fichier .lp
@@ -327,12 +328,22 @@ def afficher_motifs_plus_utilises(motifs, motifs_resolus, top):
 
 
 def afficher_refs_demande_depass(refs_resolus):
-    # Détermination des références à demande dépassée
-    ref_demande_depassee = [ref for ref, depasse in refs_resolus.items() if depasse]
+    # Triage des références résolus par dépassement en ordre décroissant
+    refs_resolus_triee = sorted(
+        refs_resolus, key=lambda r: refs_resolus[r], reverse=True
+    )
+
+    # Détermination des références avec dépassement en ordre décroissant
+    refs_avec_depasse = {
+        ref: refs_resolus[ref] for ref in refs_resolus_triee if refs_resolus[ref] > 0
+    }
 
     # Affichage des références à demande dépassée
     print(heading("RÉFÉRENCES À DEMANDE DÉPASSÉE"))
-    print(f"{", ".join(ref_demande_depassee)}\n")
+
+    for ref, depasse in refs_avec_depasse.items():
+        print(f"{ref}: {depasse} pièces")
+    print()
 
     print(heading("FIN"))
 
@@ -381,7 +392,9 @@ def chercher_nouveau_motif(refs, prix_duaux: dict, capacite=8000):
     taille_nouv_motif = sum(tailles_refs[ref] * nouv_motif[ref] for ref in nouv_motif)
 
     # Afficher résolution de PL qui détermine le nouveau motif
-    nouv_motif_ameliorant = rapport_nouveau_motifPL(sol_optimal, nouv_motif, "Nouveau_Motif.lp")
+    nouv_motif_ameliorant = rapport_nouveau_motifPL(
+        sol_optimal, nouv_motif, "Nouveau_Motif.lp"
+    )
 
     return sol_optimal, nouv_motif, taille_nouv_motif, nouv_motif_ameliorant
 
@@ -395,7 +408,7 @@ def rapport_nouveau_motifPL(sol_optimal, nouv_motif, filename):
     print(f"solution_optimale = {sol_optimal:.2f}\n")
 
     # Affichage des valeurs optimales des variables de décision (motifs)
-    print(heading("Valeurs optimales des réferences (r_j)"))
+    print(heading("Valeurs optimales des références (r_j)"))
     for ref, resultat in nouv_motif.items():
         print(f"{ref.replace("R", "r_")} = {resultat:.4g}")
     print()
