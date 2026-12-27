@@ -2,8 +2,7 @@ import os
 from pulp import *
 import pandas as pd
 
-solveur= COIN_CMD(msg=False)
-
+solveur = COIN_CMD(msg=False)
 a_propos_texte = """Ce programme Python a été développé dans le cadre du
 Projet 4, sous le nom :
 
@@ -18,7 +17,7 @@ linéaire, déterminer une solution optimale et analyser
 les résultats obtenus.
 
 * Réalisé par: Baiti Abderrahmane & Grandi Abdellah
-* Version: v1.0
+* Version: v1.1
 * Filière: IAGI
 * Année Universitaire: 2026/2027
             """
@@ -26,21 +25,24 @@ les résultats obtenus.
 
 def clear_screen():
     # 'nt' pour Windows;  sinon, Linux ou macOS
-    os.system('cls' if os.name == 'nt' else 'clear')
+    os.system("cls" if os.name == "nt" else "clear")
 
 
 def afficher_menu():
+    # Choix possibles
     liste_choix = {0: "Quitter", 1: "Commencer", 2: "A propos"}
 
+    # Afficher les options
     print(heading("Projet 4 - R.O"))
-    print("1- Commencer")
-    print("2- A propos")
-    print("0- Quitter\n")
-    print(heading("v1.0 - Dec 2026"))
+    print("1) Commencer\n")
+    print("2) A propos\n")
+    print("0) Quitter\n")
+    print(heading("v1.1"))
 
+    # Demande de choix de l'utilisateur
     while True:
         try:
-            choix = int(input("--> Choix: "))
+            choix = int(input("--> Veuillez saisir le numéro de l'option souhaitée : "))
         except ValueError:
             print("Choix invalide!\n")
         else:
@@ -57,10 +59,11 @@ def continuer(message):
 
 
 def confirmation(message):
+    # Demande de confirmation de l'utilisateur
     while True:
         choix = input(f"--> {message} [y/n]: ").strip().lower()
 
-        if choix in ["y", "o", "yes","oui"]:
+        if choix in ["y", "o", "yes", "oui"]:
             return 1
         elif choix in ["n", "no", "non"]:
             return 0
@@ -69,11 +72,13 @@ def confirmation(message):
 
 
 def a_propos():
+    # Afficher des informations sur le projet
     print(heading("A PROPOS"))
 
     print(a_propos_texte)
 
     print(heading("FIN"))
+
 
 
 def parse_composition(composition):
@@ -83,25 +88,34 @@ def parse_composition(composition):
         for ref, nb in [ref_non_parsee.split(" x")]
     }
 
+
 def verifier_donnees(motifs, refs):
     capacite = 8000
+
+    # Vérification des tailles
     assert all(
-               sum(
-                   nb * refs.loc[refs["Réf."] == ref, "Taille"].iloc[0]
-                   for ref, nb in comp.items()
-                    ) == t_i
-               for comp, t_i in zip(motifs["Composition"], motifs["Taille utilisée"])
-               ), "Il y a des tailles incohérents"
+        sum(
+            nb * refs.loc[refs["Réf."] == ref, "Taille"].iloc[0]
+            for ref, nb in comp.items()
+        )
+        == t_i
+        for comp, t_i in zip(motifs["Composition"], motifs["Taille utilisée"])
+    ), "Il y a des tailles incohérents"
     print("Tous les tailles sont vérifiés.")
+
+    # Vérification de la cohérence des chutes
     assert all(
-               t_i + chute == capacite
-               for t_i, chute in zip(motifs["Taille utilisée"], motifs["Chute"])
-               ), "Quelques chutes ne sont pas cohérents"
+       t_i + chute == capacite
+       for t_i, chute in zip(motifs["Taille utilisée"], motifs["Chute"])
+   ), "Quelques chutes ne sont pas cohérents"
     print("Tous les chutes sont cohérents.")
+
+    # Vérification de la validité des chutes
     assert all(
-                chute < capacite for chute in motifs["Chute"]
-               ), "Il y a des tailles qui dépassent celle de la carte."
+        chute < capacite for chute in motifs["Chute"]
+    ), "Il y a des tailles qui dépassent celle de la carte."
     print("Tous les chutes sont positifs et inférieurs à la taille exigée.")
+
 
 def heading(message: str):
     return f"{f' [ {message} ] ':=^60}\n"
@@ -154,9 +168,9 @@ def modeliser_lp(prob, filename, varname):
 def rapport_resultatsPL(motifs, refs, mode, filename, afficher_rapport=True):
     # Titres des rapports selon le type de variables
     titres_rapport = {
-        LpInteger   : "[ Résolution de PL en nombres entiers ]",
+        LpInteger: "[ Résolution de PL en nombres entiers ]",
         LpContinuous: "[ Résolution de la relaxation linéaire ]",
-        LpBinary    : "[ Résolution de PL en variables binaires ]",
+        LpBinary: "[ Résolution de PL en variables binaires ]",
     }
 
     # Création du programme linéaire
@@ -211,7 +225,7 @@ def rapport_resultatsPL(motifs, refs, mode, filename, afficher_rapport=True):
             # Affichage des prix duaux
             print(heading("Prix duaux"))
             for dual, val in prix_duaux.items():
-                print(f"{dual} : {val:.2g}")
+                print(f"{dual} : {val}")
             print()
 
         # Afficher le nom de fichier .lp
@@ -228,14 +242,14 @@ def rapport_resultatsPL(motifs, refs, mode, filename, afficher_rapport=True):
 
 def afficher_nbre_supports_debites(n):
     # Affichage de nombre de supports débités (Solution optimale)
-    print(heading("Nombre total de supports débités"))
+    print(heading("NOMBRE TOTAL DE SUPPORTS DÉBITÉS"))
     print(f"Entier z* = {n}\n")
     print(heading("FIN"))
 
 
 def afficher_nbre_supports_util_par_motif(motifs_resolus):
     # Affichage de nombre de supports utilisés selon chaque motif ({Mj : m_j})
-    print(heading("Nombre de supports utilisés pour chaque motif"))
+    print(heading("NOMBRE DE SUPPORTS UTILISÉS POUR CHAQUE MOTIF"))
     for motif, resultat in motifs_resolus.items():
         print(f"{motif} : {int(resultat):>4} supports")
     print()
@@ -256,16 +270,10 @@ def afficher_chute_totale(motifs, motifs_resolus):
 
     supports_par_m, chutes_par_m = motifs_resolus.values(), chutes_par_m.values()
     # Calcul de chute totale
-    chute_tot = int(
-                    sum(
-                        motif * chute
-                        for motif, chute
-                        in zip(supports_par_m, chutes_par_m)
-                    )
-                )
+    chute_tot = sum(motif * chute for motif, chute in zip(supports_par_m, chutes_par_m))
 
     # Affichage de chute totale
-    print(heading("Chute totale"))
+    print(heading("CHUTE TOTALE"))
     print(f"chute_totale = {chute_tot}\n")
 
     print(heading("FIN"))
@@ -297,7 +305,7 @@ def afficher_taux_utilisation(motifs, motifs_resolus, chute_tot):
     taux_util = taux_utilisation(taille_util, chute_tot)
 
     # Affichage de taux d'utilisation de la matière
-    print(heading("Taux d'utilisation"))
+    print(heading("TAUX D'UTILISATION"))
     print(f"taux_utilisation = {taux_util * 100:.2f} %\n")
 
     print(heading("FIN"))
@@ -309,7 +317,7 @@ def afficher_motifs_plus_utilises(motifs, motifs_resolus, top):
     # Détermination des motifs les plus utilisés
     plus_utilise = sorted(
         motifs["Motif"], key=lambda motif: motifs_resolus[motif], reverse=True
-    )[: top]
+    )[:top]
 
     # Affichage des motifs les plus utilisés
     print(heading(f"Les motifs les plus utilisés (Top {top})"))
@@ -319,12 +327,22 @@ def afficher_motifs_plus_utilises(motifs, motifs_resolus, top):
 
 
 def afficher_refs_demande_depass(refs_resolus):
-    # Détermination des références à demande dépassée
-    ref_demande_depassee = [ref for ref, depasse in refs_resolus.items() if depasse]
+    # Triage des références résolus par dépassement en ordre décroissant
+    refs_resolus_triee = sorted(
+        refs_resolus, key=lambda r: refs_resolus[r], reverse=True
+    )
+
+    # Détermination des références avec dépassement en ordre décroissant
+    refs_avec_depasse = {
+        ref: refs_resolus[ref] for ref in refs_resolus_triee if refs_resolus[ref] > 0
+    }
 
     # Affichage des références à demande dépassée
-    print(heading("Références à demande dépassée"))
-    print(f"{", ".join(ref_demande_depassee)}\n")
+    print(heading("RÉFÉRENCES À DEMANDE DÉPASSÉE"))
+
+    for ref, depasse in refs_avec_depasse.items():
+        print(f"{ref}: {depasse} pièces")
+    print()
 
     print(heading("FIN"))
 
@@ -367,33 +385,65 @@ def chercher_nouveau_motif(refs, prix_duaux: dict, capacite=8000):
     nouv_motif = {ref: v.varValue for ref, v in variables.items()}
 
     # Solution optimale
-    w_optimal = value(prob.objective)
+    sol_optimal = value(prob.objective)
 
     # Taille de nouveau motif (en Mo)
     taille_nouv_motif = sum(tailles_refs[ref] * nouv_motif[ref] for ref in nouv_motif)
 
-    # Cout réduit (s'il est négatif donc cette solution est bénéfique)
-    cout_reduit = 1 - w_optimal
+    # Afficher résolution de PL qui détermine le nouveau motif
+    nouv_motif_ameliorant = rapport_nouveau_motifPL(
+        sol_optimal, nouv_motif, "Nouveau_Motif.lp"
+    )
 
-    return w_optimal, nouv_motif, taille_nouv_motif, cout_reduit
+    return sol_optimal, nouv_motif, taille_nouv_motif, nouv_motif_ameliorant
 
 
-def verifier_nouveau_motif(nouv_motif, cout_reduit):
-    # Afficher le nouveau motif
+def rapport_nouveau_motifPL(sol_optimal, nouv_motif, filename):
+    # Affichage de titre
+    print(heading("RÉSOLUTION DE PL - RECHERCHE DE NOUVEAU MOTIF"))
+
+    # Affichage de solution optimale
+    print(heading("Solution optimale"))
+    print(f"solution_optimale = {sol_optimal:.2f}\n")
+
+    # Affichage des valeurs optimales des variables de décision (motifs)
+    print(heading("Valeurs optimales des références (r_j)"))
+    for ref, resultat in nouv_motif.items():
+        print(f"{ref.replace("R", "r_")} = {resultat:.4g}")
+    print()
+
+    # Afficher le nom de fichier .lp
+    print(f"Voir le modèle maître dans le fichier: '{filename}'\n")
+
+    # Vérification de nouveau motif par le coût réduit
+    nouv_motif_ameliorant = verifier_nouveau_motif(nouv_motif, sol_optimal)
+
+    # Fin rapport
+    print(heading("FIN"))
+
+    return nouv_motif_ameliorant
+
+
+def verifier_nouveau_motif(nouv_motif, sol_optimal):
+    # Déterminer le coût réduit
+    cout_reduit = 1 - sol_optimal
+
+    # Afficher le nouveau motif et le coût réduit
     combination_motif = ", ".join(
         f"{motif} x{round(coeff)}" for motif, coeff in nouv_motif.items() if coeff > 0
     )
-    print(f"Nouveau motif: {combination_motif}")
+    print(f"Nouveau motif: {combination_motif}\n")
+    print(f"Coût réduit = 1 - {sol_optimal:.2f} = {cout_reduit:.2f}\n")
 
     # Erreur de calcul Python pour les float : 0 ≃ 1e-6 = 1 * 10^(-6) = 0.000001
-    if cout_reduit < -1e-6:
-        print("Ce nouveau motif est améliorant !")
+    if cout_reduit < 0:
+        print("Ce nouveau motif est améliorant ! (cout_reduit < 0)\n")
         return True
-    elif cout_reduit > 1e-6:
-        print("Ce nouveau motif n'est pas améliorant")
+    elif cout_reduit > 0:
+        print("Ce nouveau motif n'est pas améliorant (cout_reduit > 0)\n")
         return False
     else:
-        print("Le coût réduit est nul : aucun changement de la valeur optimale")
+        print("Le coût réduit est nul : aucun changement de la valeur optimale\n")
         return False
 
 
@@ -416,22 +466,21 @@ def ajouter_motif(motifs, nouveau_motif: dict, taille_nouv_motif):
     return pd.concat([motifs, pd.DataFrame([nouveau_motif])], ignore_index=True)
 
 
-def comparaison_solutions_optimales(z_optimal_old, z_optimal_new, tol=1e-6):
+def comparaison_solutions_optimales(z_optimal_old, z_optimal_new):
     diff = z_optimal_old - z_optimal_new
 
-    print(heading("Comparaison des solutions optimales"))
-    print(heading("(Avant et après ajout de motif)"))
+    print(heading("COMPARAISON DES SOLUTIONS OPTIMALES"))
 
     # Si la nouvelle solution optimale est inférieure à l'ancienne
-    if diff > tol:
-        print("Amélioration de solution optimale !")
+    if diff > 0:
+        print("Amélioration de solution optimale !\n")
         print(
-            f"Réduction des cartes : {z_optimal_old} - {z_optimal_new} = {diff} cartes"
+            f"Réduction des cartes : {z_optimal_old} - {z_optimal_new} = {diff} cartes\n"
         )
         print(f"Gain relatif : {diff / z_optimal_old * 100:.2f} %\n")
 
     # Si la nouvelle solution optimale est supérieure à l'ancienne
-    elif diff < -tol:
+    elif diff < 0:
         print("Non amélioration de solution optimale")
         print(
             f"Augmentation des cartes : {z_optimal_new} - {z_optimal_old} = {diff} cartes\n"
@@ -446,7 +495,7 @@ def comparaison_solutions_optimales(z_optimal_old, z_optimal_new, tol=1e-6):
 
 def afficher_resultats_cas_R05_double(motifs, refs, z_optimal, motifs_resolus):
     # Affichage de titre
-    print(heading("Scénario : demande de R05 doublée"))
+    print(heading("SCÉNARIO : DEMANDE DE R05 DOUBLÉE"))
 
     # Doublement de la demande du fragment R05
     refs_s5 = refs.copy()
