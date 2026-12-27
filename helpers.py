@@ -234,7 +234,7 @@ def rapport_resultatsPL(motifs, refs, mode, filename, afficher_rapport):
             # Affichage des prix duaux
             print(heading("Prix duaux"))
             for dual, val in prix_duaux.items():
-                print(f"{dual} : {val}")
+                print(f"{dual} : {val:.5g}")
             print()
 
         # Afficher le nom de fichier .lp
@@ -260,15 +260,9 @@ def afficher_nbre_supports_util_par_motif(motifs_resolus):
     # Affichage de nombre de supports utilisés selon chaque motif ({Mj : m_j})
     print(heading("NOMBRE DE SUPPORTS UTILISÉS POUR CHAQUE MOTIF"))
     for motif, resultat in motifs_resolus.items():
-        print(f"{motif} : {resultat:>2} supports")
+        print(f"{motif} : {resultat:.5g} supports")
     print()
     print(heading("FIN"))
-
-
-def chute_totale(supports_par_motif, chutes_par_motif):
-    return sum(
-        motif * chute for motif, chute in zip(supports_par_motif, chutes_par_motif)
-    )
 
 
 def afficher_chute_totale(motifs, motifs_resolus):
@@ -283,7 +277,7 @@ def afficher_chute_totale(motifs, motifs_resolus):
 
     # Affichage de chute totale
     print(heading("CHUTE TOTALE"))
-    print(f"chute_totale = {chute_tot}\n")
+    print(f"chute_totale = {chute_tot:.5g}\n")
 
     print(heading("FIN"))
 
@@ -350,7 +344,7 @@ def afficher_refs_demande_depass(refs_resolus):
     print(heading("RÉFÉRENCES À DEMANDE DÉPASSÉE"))
 
     for ref, depasse in refs_avec_depasse.items():
-        print(f"{ref}: {depasse} pièces")
+        print(f"{ref}: {depasse:.5g} pièces")
     print()
 
     print(heading("FIN"))
@@ -416,7 +410,7 @@ def rapport_nouveau_motifPL(sol_optimal, nouv_motif, filename):
 
     # Affichage de solution optimale
     print(heading("Solution optimale"))
-    print(f"solution_optimale = {sol_optimal:.2f}\n")
+    print(f"solution_optimale = {sol_optimal:.5g}\n")
 
     # Affichage des valeurs optimales des variables de décision (motifs)
     print(heading("Valeurs optimales des références (r_j)"))
@@ -448,7 +442,7 @@ def verifier_nouveau_motif(nouv_motif, sol_optimal):
         f"{motif}×{round(coeff)}" for motif, coeff in nouv_motif.items() if coeff > 0
     )
     print(f"Nouveau motif: {combination_motif}\n")
-    print(f"Coût réduit = 1 - {sol_optimal:.2f} = {cout_reduit:.2f}\n")
+    print(f"Coût réduit = 1 - {sol_optimal:.5g} = {cout_reduit:.5g}\n")
 
     # Erreur de calcul Python pour les float : 0 ≃ 1e-6 = 1 * 10^(-6) = 0.000001
     if cout_reduit < 0:
