@@ -234,7 +234,7 @@ def rapport_resultatsPL(motifs, refs, mode, filename, afficher_rapport=True):
             # Affichage des prix duaux
             print(heading("Prix duaux"))
             for dual, val in prix_duaux.items():
-                print(f"{dual} : {val}")
+                print(f"{dual} : {val:.4g}")
             print()
 
         # Afficher le nom de fichier .lp
