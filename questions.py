@@ -120,16 +120,18 @@ def q3(
     else:
         return False, None
 
-    # Affichage de Titre
-    print(heading("RECHERCHE DE NOUVEAU MOTIF"))
-
     # Détermination d'un nouveau motif M37 qui va améliorer la solution
-    z_optimal_nouv_motif, nouv_motif, taille_nouv_motif, cout_reduit = (
+    sol_optimal_nouv_motif, nouv_motif, taille_nouv_motif, nouv_motif_ameliorant = (
         chercher_nouveau_motif(refs, prix_duaux)
     )
 
-    # Vérification de nouveau motif par le coût réduit
-    nouv_motif_ameliorant = verifier_nouveau_motif(nouv_motif, cout_reduit)
+    # Page suivante
+    if confirmation(
+        "Passer à la page suivante? (Résolution de PL avec nouveau motif améliorant)"
+    ):
+        clear_screen()
+    else:
+        return False, None
 
     # Si le nouveau motif est améliorant
     if nouv_motif_ameliorant:
@@ -172,10 +174,10 @@ def q3(
         return False, None
 
     return True, (
-        z_optimal_nouv_motif,
+        sol_optimal_nouv_motif,
         nouv_motif,
         taille_nouv_motif,
-        cout_reduit,
+        1- sol_optimal_nouv_motif,
         nouv_motif_ameliorant,
     )
 

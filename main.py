@@ -13,10 +13,11 @@ motifs = tables["CompostionsMotifs"]
 # Dictionnaire de composition de chaque motif
 motifs["Composition"] = motifs["Composition"].apply(parse_composition)
 
-# Vérification de la cohérence des données
-verifier_donnees(motifs, refs)
 
 try:
+    # Vérification de la cohérence des données
+    verifier_donnees(motifs, refs)
+
     while True:
         clear_screen()
         liste_choix, choix = afficher_menu()
@@ -88,4 +89,10 @@ try:
 # Si l'utilisateur entre CTRL+C
 except KeyboardInterrupt:
     clear_screen()
+    print(heading("FIN PROGRAMME"))
+
+# Si les données sont invalides
+except AssertionError as e:
+    clear_screen()
+    print(f"{e}\n")
     print(heading("FIN PROGRAMME"))

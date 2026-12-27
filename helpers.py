@@ -2,8 +2,7 @@ import os
 from pulp import *
 import pandas as pd
 
-
-solveur= COIN_CMD(msg=False)
+solveur = COIN_CMD(msg=False)
 a_propos_texte = """Ce programme Python a été développé dans le cadre du
 Projet 4, sous le nom :
 
@@ -26,18 +25,21 @@ les résultats obtenus.
 
 def clear_screen():
     # 'nt' pour Windows;  sinon, Linux ou macOS
-    os.system('cls' if os.name == 'nt' else 'clear')
+    os.system("cls" if os.name == "nt" else "clear")
 
 
 def afficher_menu():
+    # Choix possibles
     liste_choix = {0: "Quitter", 1: "Commencer", 2: "A propos"}
 
+    # Afficher les options
     print(heading("Projet 4 - R.O"))
     print("1) Commencer\n")
     print("2) A propos\n")
     print("0) Quitter\n")
     print(heading("v1.0"))
 
+    # Demande de choix de l'utilisateur
     while True:
         try:
             choix = int(input("--> Choix: "))
@@ -57,10 +59,11 @@ def continuer(message):
 
 
 def confirmation(message):
+    # Demande de confirmation de l'utilisateur
     while True:
         choix = input(f"--> {message} [y/n]: ").strip().lower()
 
-        if choix in ["y", "o", "yes","oui"]:
+        if choix in ["y", "o", "yes", "oui"]:
             return 1
         elif choix in ["n", "no", "non"]:
             return 0
@@ -69,6 +72,7 @@ def confirmation(message):
 
 
 def a_propos():
+    # Afficher des informations sur le projet
     print(heading("A PROPOS"))
 
     print(a_propos_texte)
@@ -85,6 +89,8 @@ def parse_composition(composition):
 
 
 def verifier_donnees(motifs, refs):
+    capacite = 8000
+
     # Vérification des tailles
     assert all(
                sum(
@@ -97,17 +103,17 @@ def verifier_donnees(motifs, refs):
 
     # Vérification de la cohérence des chutes
     assert all(
-               t_i + chute == 8000
+               t_i + chute == capacite
                for t_i, chute in zip(motifs["Taille utilisée"], motifs["Chute"])
                ), "Quelques chutes ne sont pas cohérents"
     print("Tous les chutes sont cohérents.")
 
-    # Vérification de la validité des chutes (chute < 8000, pour tout les motifs)
+    # Vérification de la validité des chutes
     assert all(
-                chute < 8000 for chute in motifs["Chute"]
+                chute < capacite for chute in motifs["Chute"]
                ), "Il y a des tailles qui dépassent celle de la carte."
     print("Tous les chutes sont positifs et inférieurs à la taille exigée.")
-
+    
 
 def heading(message: str):
     return f"{f' [ {message} ] ':=^60}\n"
@@ -128,7 +134,9 @@ def creerPL(motifs, refs, mode: str):
         prob += (
             sum(
                 composition.get(ref, 0) * var[motif]
-                for composition, motif in motifs[["Composition", "Motif"]].itertuples(index=False)
+                for composition, motif in motifs[["Composition", "Motif"]].itertuples(
+                    index=False
+                )
             )
             >= demande,
             ref,
@@ -160,9 +168,9 @@ def modeliser_lp(prob, filename, varname):
 def rapport_resultatsPL(motifs, refs, mode, filename, afficher_rapport):
     # Titres des rapports selon le type de variables
     titres_rapport = {
-        LpInteger   : "[ Résolution de PL en nombres entiers ]",
+        LpInteger: "[ Résolution de PL en nombres entiers ]",
         LpContinuous: "[ Résolution de la relaxation linéaire ]",
-        LpBinary    : "[ Résolution de PL en variables binaires ]",
+        LpBinary: "[ Résolution de PL en variables binaires ]",
     }
 
     # Création du programme linéaire
@@ -262,11 +270,7 @@ def afficher_chute_totale(motifs, motifs_resolus):
 
     supports_par_m, chutes_par_m = motifs_resolus.values(), chutes_par_m.values()
     # Calcul de chute totale
-    chute_tot = sum(
-                    motif * chute
-                    for motif, chute
-                    in zip(supports_par_m, chutes_par_m)
-    )
+    chute_tot = sum(motif * chute for motif, chute in zip(supports_par_m, chutes_par_m))
 
     # Affichage de chute totale
     print(heading("CHUTE TOTALE"))
@@ -313,7 +317,7 @@ def afficher_motifs_plus_utilises(motifs, motifs_resolus, top):
     # Détermination des motifs les plus utilisés
     plus_utilise = sorted(
         motifs["Motif"], key=lambda motif: motifs_resolus[motif], reverse=True
-    )[: top]
+    )[:top]
 
     # Affichage des motifs les plus utilisés
     print(heading("LE TIERS DES MOTIFS LES PLUS UTILISÉS"))
@@ -371,33 +375,63 @@ def chercher_nouveau_motif(refs, prix_duaux: dict, capacite=8000):
     nouv_motif = {ref: v.varValue for ref, v in variables.items()}
 
     # Solution optimale
-    w_optimal = value(prob.objective)
+    sol_optimal = value(prob.objective)
 
     # Taille de nouveau motif (en Mo)
     taille_nouv_motif = sum(tailles_refs[ref] * nouv_motif[ref] for ref in nouv_motif)
 
-    # Cout réduit (s'il est négatif donc cette solution est bénéfique)
-    cout_reduit = 1 - w_optimal
+    # Afficher résolution de PL qui détermine le nouveau motif
+    nouv_motif_ameliorant = rapport_nouveau_motifPL(sol_optimal, nouv_motif, "Nouveau_Motif.lp")
 
-    return w_optimal, nouv_motif, taille_nouv_motif, cout_reduit
+    return sol_optimal, nouv_motif, taille_nouv_motif, nouv_motif_ameliorant
 
 
-def verifier_nouveau_motif(nouv_motif, cout_reduit):
-    # Afficher le nouveau motif
+def rapport_nouveau_motifPL(sol_optimal, nouv_motif, filename):
+    # Affichage de titre
+    print(heading("RÉSOLUTION DE PL - RECHERCHE DE NOUVEAU MOTIF"))
+
+    # Affichage de solution optimale
+    print(heading("Solution optimale"))
+    print(f"solution_optimale = {sol_optimal:.2f}\n")
+
+    # Affichage des valeurs optimales des variables de décision (motifs)
+    print(heading("Valeurs optimales des réferences (r_j)"))
+    for ref, resultat in nouv_motif.items():
+        print(f"{ref.replace("R", "r_")} = {resultat:.4g}")
+    print()
+
+    # Afficher le nom de fichier .lp
+    print(f"Voir le modèle maître dans le fichier: '{filename}'\n")
+
+    # Vérification de nouveau motif par le coût réduit
+    nouv_motif_ameliorant = verifier_nouveau_motif(nouv_motif, sol_optimal)
+
+    # Fin rapport
+    print(heading("FIN"))
+
+    return nouv_motif_ameliorant
+
+
+def verifier_nouveau_motif(nouv_motif, sol_optimal):
+    # Déterminer le coût réduit
+    cout_reduit = 1 - sol_optimal
+
+    # Afficher le nouveau motif et le coût réduit
     combination_motif = ", ".join(
         f"{motif}×{round(coeff)}" for motif, coeff in nouv_motif.items() if coeff > 0
     )
-    print(f"Nouveau motif: {combination_motif}")
+    print(f"Nouveau motif: {combination_motif}\n")
+    print(f"Coût réduit = 1 - {sol_optimal:.2f} = {cout_reduit:.2f}\n")
 
     # Erreur de calcul Python pour les float : 0 ≃ 1e-6 = 1 * 10^(-6) = 0.000001
-    if cout_reduit < -1e-6:
-        print("Ce nouveau motif est améliorant !")
+    if cout_reduit < 0:
+        print("Ce nouveau motif est améliorant ! (cout_reduit < 0)\n")
         return True
-    elif cout_reduit > 1e-6:
-        print("Ce nouveau motif n'est pas améliorant")
+    elif cout_reduit > 0:
+        print("Ce nouveau motif n'est pas améliorant (cout_reduit > 0)\n")
         return False
     else:
-        print("Le coût réduit est nul : aucun changement de la valeur optimale")
+        print("Le coût réduit est nul : aucun changement de la valeur optimale\n")
         return False
 
 
