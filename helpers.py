@@ -381,7 +381,7 @@ def chercher_nouveau_motif(refs, prix_duaux: dict, capacite=8000):
     # Contrainte
     prob += (
         lpSum(tailles_refs[ref] * variables[ref] for ref in prix_duaux) <= capacite,
-        "Contrainte",
+        "Contrainte de taille",
     )
 
     # Résolution de programme linéaire
