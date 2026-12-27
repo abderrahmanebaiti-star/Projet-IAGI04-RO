@@ -1,8 +1,8 @@
 from helpers import *
-from question1 import q1
-from question2 import q2
-from question3 import q3
-from question4 import q4
+from questions.question1 import q1
+from questions.question2 import q2
+from questions.question3 import q3
+from questions.question4 import q4
 
 # ---------- [ Extraction et vérification des données ] ----------
 
