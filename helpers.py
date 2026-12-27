@@ -550,4 +550,4 @@ def afficher_resultats_cas_R05_double(motifs, refs, z_optimal, motifs_resolus):
     else:
         print("Rien n'a changé\n")
 
-    print(heading("FIN"))
+    print("\n" + heading("FIN"))
