@@ -451,11 +451,11 @@ def verifier_nouveau_motif(nouv_motif, sol_optimal):
     print(f"Coût réduit = 1 - {sol_optimal:.2f} = {cout_reduit:.2f}\n")
 
     # Erreur de calcul Python pour les float : 0 ≃ 1e-6 = 1 * 10^(-6) = 0.000001
-    if cout_reduit < 0:
-        print("Ce nouveau motif est améliorant ! (cout_reduit < 0)\n")
+    if cout_reduit < 1e-6:
+        print("Ce nouveau motif est améliorant ! (coût réduit < 0)\n")
         return True
-    elif cout_reduit > 0:
-        print("Ce nouveau motif n'est pas améliorant (cout_reduit > 0)\n")
+    elif cout_reduit > -1e-6:
+        print("Ce nouveau motif n'est pas améliorant (coût réduit > 0)\n")
         return False
     else:
         print("Le coût réduit est nul : aucun changement de la valeur optimale\n")
